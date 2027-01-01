@@ -1,5 +1,7 @@
 """Core logic: classification, deduplication, ranking. No fabricated data."""
 import re
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse, urlunparse
 
 CATEGORIES = {
@@ -48,3 +50,41 @@ def search_rank(items, query):
         text = " ".join(str(it.get(k, "")) for k in ("title", "name", "description")).lower()
         return sum(text.count(t) for t in terms)
     return sorted(items, key=score, reverse=True)
+
+def parse_rss(xml_text: str, source: str, limit: int = 10):
+    items = []
+    try:
+        root_el = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return items
+    for it in root_el.iter("item"):
+        def g(tag):
+            el = it.find(tag)
+            return (el.text or "").strip() if el is not None and el.text else ""
+        link, title = g("link"), g("title")
+        if not link or not title:
+            continue
+        pub = g("pubDate")
+        try:
+            pub_iso = parsedate_to_datetime(pub).isoformat() if pub else None
+        except Exception:
+            pub_iso = pub or None
+        items.append({"title": title, "url": link, "published_at": pub_iso,
+                      "source": source, "verified_official": True})
+        if len(items) >= limit:
+            break
+    # Atom fallback
+    if not items:
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        for it in root_el.findall("a:entry", ns):
+            t = it.findtext("a:title", "", ns).strip()
+            link_el = it.find("a:link", ns)
+            link = link_el.get("href", "") if link_el is not None else ""
+            if t and link:
+                items.append({"title": t, "url": link,
+                              "published_at": it.findtext("a:updated", None, ns),
+                              "source": source, "verified_official": True})
+            if len(items) >= limit:
+                break
+    return items
+

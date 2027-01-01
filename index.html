@@ -2,6 +2,10 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI & TECH RADAR — عبدالله مصلح</title>
 <meta name="description" content="منصة عربية لأخبار الذكاء الاصطناعي والتكنولوجيا واكتشاف أدوات ومشاريع GitHub. صاحب المشروع: عبدالله مصلح.">
+<meta property="og:title" content="AI & TECH RADAR — نافذتك العربية إلى المستقبل">
+<meta property="og:description" content="أخبار الذكاء الاصطناعي ومشاريع GitHub والنماذج والأدوات من مصادرها الرسمية. صاحب المشروع: عبدالله مصلح.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AI & TECH RADAR","inLanguage":"ar","author":{"@type":"Person","name":"عبدالله مصلح"}}</script>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07111f">
 <style>
 :root{--bg:#07111f;--card:#0d1b2e;--line:#1d3552;--txt:#eef6ff;--mut:#9db4cc;--acc:#22d3ee;--gold:#f5c542;--grn:#34d399}
@@ -33,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid 
 .badge{display:inline-block;background:#123a5e;border-radius:999px;padding:2px 10px;font-size:12px;color:var(--acc)}
 </style></head><body>
 <header><div class="logo">AI <b>&amp;</b> TECH RADAR</div><div class="tag">YOUR WINDOW TO THE FUTURE</div>
-<nav><a href="#news">📰 الأخبار</a><a href="#companies">🏢 الشركات</a><a href="#github">🐙 GitHub RADAR</a><a href="#tools">🛠️ الأدوات</a><a href="#models">🧠 النماذج</a><a href="#tech">💻 التكنولوجيا</a><a href="#security">🛡️ الأمن السيبراني</a><a href="#lab">🔬 المختبر</a><a href="#favs">⭐ المفضلة</a><a href="#admin">⚙️ الإدارة</a></nav></header>
+<nav><a href="#news">📰 الأخبار</a><a href="#companies">🏢 الشركات</a><a href="#github">🐙 GitHub RADAR</a><a href="#tools">🛠️ الأدوات</a><a href="#models">🧠 النماذج</a><a href="#tech">💻 التكنولوجيا</a><a href="#security">🛡️ الأمن السيبراني</a><a href="#lab">🔬 المختبر</a><a href="#favs">⭐ المفضلة</a><a href="#official">✅ المصادر الرسمية</a><a href="#rising">🚀 الصاعدة</a><a href="#papers">🔬 الأبحاث</a><a href="#admin">⚙️ الإدارة</a></nav></header>
 <div class="ticker" id="ticker">⚡ جارٍ جلب آخر العناوين من المصدر…</div>
 <main>
 <section class="hero"><h1>نافذتك العربية إلى مستقبل الذكاء الاصطناعي</h1>
@@ -84,12 +88,22 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid 
 <article class="card"><h3>تجربة أداة قبل الاعتماد عليها</h3><p>جرّب مساحة Hugging Face من قسم الأدوات، وقارن النتيجة مع أداة ثانية بنفس المدخلات، وسجّل تاريخ التجربة. لا تدخل بيانات حساسة في أدوات غير موثوقة.</p></article>
 </div>
 
+
+<h2 id="official">✅ أخبار المصادر الرسمية</h2><p class="sub">من مدونات الشركات الرسمية مباشرة عبر RSS — OpenAI وGoogle وDeepMind وMicrosoft وNVIDIA وHugging Face. موثّقة المصدر.</p>
+<div class="grid" id="officialGrid"><div class="status">جارٍ الجلب من المصادر الرسمية…</div></div>
+
+<h2 id="rising">🚀 مشاريع GitHub الصاعدة بسرعة</h2><p class="sub">مشاريع جديدة ترتفع نجومها بسرعة (نجمة/يوم). مؤشر انتشار فقط، لا حكم جودة.</p>
+<div class="grid" id="risingGrid"><div class="status">جارٍ الجلب من GitHub…</div></div>
+
+<h2 id="papers">🔬 أحدث أبحاث arXiv</h2><p class="sub">أوراق بحثية حديثة من arXiv مع المؤلفين والملخص الأصلي ورابط الورقة.</p>
+<div class="grid" id="paperGrid"><div class="status">جارٍ الجلب من arXiv…</div></div>
+
 <h2 id="favs">⭐ المفضلة والمتابَعة</h2><p class="sub">محفوظة على جهازك. صدّرها أو امسحها متى شئت.</p>
 <div class="row" style="margin-bottom:12px"><button class="ghost" onclick="exportFavs()">⬇ تصدير JSON</button><button class="ghost" onclick="clearFavs()">🗑 مسح المفضلة</button></div>
 <div class="grid" id="favGrid"><div class="status">لا عناصر محفوظة بعد — اضغط ⭐ على أي بطاقة.</div></div>
 
 <h2 id="admin">⚙️ لوحة الإدارة والمزامنة</h2><p class="sub">حالة المصادر والمزامنة اليدوية. إدارة الخادم الكاملة (المستخدمون والصلاحيات) في الخلفية FastAPI + PostgreSQL داخل المستودع.</p>
-<div class="card"><p id="syncInfo">آخر مزامنة: —</p><p id="srcInfo">المصادر: GitHub REST API · Hugging Face API · Hacker News</p>
+<div class="card"><p id="syncInfo">آخر مزامنة: —</p><p id="srcInfo">المصادر: GitHub · Hugging Face · Hacker News · مدونات رسمية RSS · arXiv</p>
 <div class="row"><button onclick="run();tools();tech();security()">🔄 مزامنة الآن</button><button class="ghost" onclick="localStorage.removeItem('radar_cache');alert('تم مسح التخزين المؤقت')">مسح التخزين المؤقت</button></div></div>
 </main>
 <footer>AI &amp; TECH RADAR © عبدالله مصلح — YOUR WINDOW TO THE FUTURE<br>البيانات من مصادرها الأصلية مع روابطها وتواريخها. آخر مزامنة: <span id="sync">—</span></footer>
@@ -145,6 +159,13 @@ Notification.requestPermission().then(p=>{alert(p==='granted'?'فُعّلت ال
 let en=false;function toggleLang(){en=!en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';alert(en?'Interface direction switched. Content stays from sources.':'رجعنا للعربية RTL')}
 function run(){curQ=$('q').value.trim()||'artificial intelligence';news(curQ);github(curQ);models(curQ);
 const t=new Date().toLocaleString('ar');$('sync').textContent=t;$('syncInfo').textContent='آخر مزامنة: '+t}
-renderToolCats();renderFavs();run();company('OpenAI');tools();tech();security();
+
+async function official(){try{const d=await j('/api/official');
+$('officialGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">✅ ${esc(h.source)} · ${h.published_at?new Date(h.published_at).toLocaleDateString('ar'):''}</div><h3>${esc(h.title)}</h3><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">المصدر الرسمي ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">⭐ حفظ</button><button class="ghost" onclick="share(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">مشاركة</button></div></article>`).join('')||'<div class="status">لا أخبار رسمية الآن.</div>'}catch(e){fail('officialGrid',e)}}
+async function rising(){try{const d=await j('/api/rising?days=14');
+$('risingGrid').innerHTML=d.items.map(r=>`<article class="card"><div class="meta">🚀 ${r.stars_per_day} نجمة/يوم · ⭐ ${r.stars.toLocaleString()} · ${esc(r.language||'—')}</div><h3>${esc(r.name)}</h3><p>${esc(r.description||'بدون وصف من المصدر.')}</p><p>${(r.categories||[]).map(c=>'<span class="badge">'+esc(c)+'</span>').join(' ')}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(r.url)}">فتح في GitHub ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(r.name)},${JSON.stringify(r.url)})">⭐ متابعة</button></div></article>`).join('')||'<div class="status">لا مشاريع صاعدة الآن.</div>'}catch(e){fail('risingGrid',e)}}
+async function papers(){try{const d=await j('/api/papers?q='+encodeURIComponent(curQ));
+$('paperGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">🔬 arXiv · ${h.published_at?new Date(h.published_at).toLocaleDateString('ar'):''}</div><h3>${esc(h.title)}</h3><p>${esc(h.summary)}…</p><p>${esc((h.authors||[]).join('، '))}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">الورقة الأصلية ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">⭐ حفظ</button></div></article>`).join('')||'<div class="status">لا أبحاث الآن.</div>'}catch(e){fail('paperGrid',e)}}
+renderToolCats();renderFavs();official();rising();papers();run();company('OpenAI');tools();tech();security();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

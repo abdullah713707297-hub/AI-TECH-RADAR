@@ -1,20 +1,22 @@
 """AI & TECH RADAR API — FastAPI. Public sources only; no keys required.
 Serves the platform at / and JSON APIs. Admin stats need ADMIN_TOKEN env.
 Run: uvicorn app.main:app --reload  (from backend/)"""
-import hashlib, hmac, os, secrets, sqlite3, time
+import hashlib, hmac, os, secrets, sqlite3, time, xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import quote
 import asyncio, json, urllib.request
 from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from pydantic import BaseModel
-from .core import dedupe, repo_signals, search_rank
+from .core import dedupe, parse_rss, repo_signals, search_rank
 
-app = FastAPI(title="AI & TECH RADAR", version="1.0.0")
+app = FastAPI(title="AI & TECH RADAR", version="2.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 _cache: dict = {}
-_sync = {"last": None, "errors": []}
+_sync = {"last": None, "errors": [], "stale": None}
 ROOT = Path(__file__).resolve().parents[2]
 DB = os.environ.get("RADAR_DB", str(ROOT / "radar.db"))
 
@@ -40,6 +42,9 @@ async def fetch(url: str, ttl: int = 900):
         data = await asyncio.to_thread(_get)
     except Exception as e:
         _sync["errors"].append({"url": url, "error": str(e), "at": now})
+        if url in _cache:  # stale only when explicitly flagged by caller via _sync
+            _sync["stale"] = url
+            return _cache[url][1]
         raise HTTPException(502, f"source fetch failed: {e}")
     _cache[url] = (now, data); _sync["last"] = now
     return data
@@ -136,3 +141,101 @@ def admin_stats(x_admin_token: str = Header(default="")):
     return {"users": c.execute("SELECT COUNT(*) FROM users").fetchone()[0],
             "bookmarks": c.execute("SELECT COUNT(*) FROM bookmarks").fetchone()[0],
             "last_sync": _sync["last"], "sync_errors": _sync["errors"][-10:]}
+
+
+# ---------- v2: official RSS, arXiv papers, rising repos, SEO ----------
+RSS_SOURCES = {
+    "OpenAI": "https://openai.com/news/rss.xml",
+    "Google AI": "https://blog.google/technology/ai/rss/",
+    "DeepMind": "https://deepmind.google/blog/rss.xml",
+    "Microsoft Research": "https://www.microsoft.com/en-us/research/feed/",
+    "NVIDIA": "https://blogs.nvidia.com/feed/",
+    "Hugging Face": "https://huggingface.co/blog/feed.xml",
+}
+
+async def fetch_text(url: str, ttl: int = 1800):
+    now = time.time(); key = "txt:" + url
+    if key in _cache and now - _cache[key][0] < ttl:
+        return _cache[key][1]
+    def _get():
+        req = urllib.request.Request(url, headers={"User-Agent": "AI-TECH-RADAR/2.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.read().decode("utf-8", "ignore")
+    try:
+        data = await asyncio.to_thread(_get)
+    except Exception as e:
+        _sync["errors"].append({"url": url, "error": str(e), "at": now})
+        if key in _cache:
+            return _cache[key][1]
+        raise HTTPException(502, f"source fetch failed: {e}")
+    _cache[key] = (now, data); _sync["last"] = now
+    return data
+
+@app.get("/api/official")
+async def official(company: str = Query("")):
+    """Official company blogs via RSS — verified sources only."""
+    names = [company] if company in RSS_SOURCES else list(RSS_SOURCES)
+    out, errors = [], []
+    for name in names:
+        try:
+            out += parse_rss(await fetch_text(RSS_SOURCES[name]), name, 8)
+        except HTTPException as e:
+            errors.append({"source": name, "error": str(e.detail)})
+    out = dedupe(out)
+    out.sort(key=lambda x: x.get("published_at") or "", reverse=True)
+    return {"source": "Official RSS", "items": out[:40], "errors": errors,
+            "stale": bool(_sync.get("stale"))}
+
+@app.get("/api/papers")
+async def papers(q: str = Query("artificial intelligence")):
+    """Latest arXiv research papers."""
+    url = ("https://export.arxiv.org/api/query?search_query=all:"
+           + quote(q) + "&sortBy=submittedDate&sortOrder=descending&max_results=12")
+    xml_text = await fetch_text(url, ttl=3600)
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    items = []
+    try:
+        root_el = ET.fromstring(xml_text)
+    except ET.ParseError:
+        raise HTTPException(502, "arXiv parse failed")
+    for e in root_el.findall("a:entry", ns):
+        items.append({
+            "title": " ".join(e.findtext("a:title", "", ns).split()),
+            "summary": " ".join(e.findtext("a:summary", "", ns).split())[:400],
+            "url": e.findtext("a:id", "", ns).strip(),
+            "published_at": e.findtext("a:published", None, ns),
+            "authors": [a.findtext("a:name", "", ns) for a in e.findall("a:author", ns)][:5],
+            "source": "arXiv", "verified_official": True})
+    return {"source": "arXiv API", "items": items}
+
+@app.get("/api/rising")
+async def rising(days: int = Query(14, ge=1, le=90)):
+    """Fast-rising new GitHub repos: created recently, sorted by stars.
+    Stars-per-day is an indicator only, not a quality verdict."""
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).date().isoformat()
+    data = await fetch("https://api.github.com/search/repositories?q="
+                       + quote(f"created:>{since} stars:>20")
+                       + "&sort=stars&order=desc&per_page=20")
+    items = []
+    for r in data.get("items", []):
+        created = datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))
+        age = max((datetime.now(timezone.utc) - created).days, 1)
+        items.append({"name": r["full_name"], "description": r.get("description"),
+                      "url": r["html_url"], "created_at": r["created_at"],
+                      "stars_per_day": round(r["stargazers_count"] / age, 1),
+                      **repo_signals(r)})
+    items.sort(key=lambda x: x["stars_per_day"], reverse=True)
+    return {"source": "GitHub REST API", "window_days": days, "items": dedupe(items)}
+
+@app.get("/robots.txt")
+def robots():
+    return PlainTextResponse("User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n")
+
+@app.get("/sitemap.xml")
+def sitemap():
+    base = os.environ.get("PUBLIC_URL", "https://ai-tech-radar-53y1.onrender.com")
+    urls = "".join(f"<url><loc>{base}/{a}</loc></url>"
+                   for a in ["", "#news", "#github", "#tools", "#models", "#papers", "#official"])
+    return Response('<?xml version="1.0" encoding="UTF-8"?>'
+                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                    + urls + "</urlset>", media_type="application/xml")

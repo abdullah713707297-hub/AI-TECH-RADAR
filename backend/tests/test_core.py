@@ -20,3 +20,19 @@ class Core(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestRss(unittest.TestCase):
+    def test_parse_rss(self):
+        import sys; sys.path.insert(0, "backend")
+        from app.core import parse_rss
+        xml = """<rss><channel><item><title>خبر رسمي</title>
+        <link>https://example.com/a</link>
+        <pubDate>Wed, 01 Jan 2027 10:00:00 GMT</pubDate></item></channel></rss>"""
+        items = parse_rss(xml, "OpenAI")
+        self.assertEqual(len(items), 1)
+        self.assertTrue(items[0]["verified_official"])
+        self.assertIn("2027", items[0]["published_at"])
+    def test_parse_bad_xml(self):
+        import sys; sys.path.insert(0, "backend")
+        from app.core import parse_rss
+        self.assertEqual(parse_rss("not xml", "X"), [])
