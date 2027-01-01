@@ -108,7 +108,7 @@ def _via_google(text):
 
 
 def _via_mymemory(text):
-    url = ("https://api.mymemory.translated.net/get?langpair=en|ar&q="
+    url = ("https://api.mymemory.translated.net/get?langpair=en|ar&de=ai-tech-radar@example.com&q="
            + urllib.parse.quote(text[:480]))
     return parse_mymemory(_get_json(url))
 
@@ -123,7 +123,7 @@ def _via_argos(text):
         return (json.loads(r.read().decode()).get("translatedText") or "").strip()
 
 
-PROVIDERS = [("google", _via_google), ("mymemory", _via_mymemory), ("argos", _via_argos)]
+PROVIDERS = [("mymemory", _via_mymemory), ("google", _via_google), ("argos", _via_argos)]
 
 
 def translate_one(text: str):
@@ -158,7 +158,7 @@ def _batch(fn, texts):
         if len(parts) == len(chunk) and all(_AR.search(x) for x in parts):
             out.update(dict(zip(chunk, parts)))
     for t in texts:
-        if chunk and (size + len(t) > 3000 or len(chunk) >= 12):
+        if chunk and (size + len(t) > 450 or len(chunk) >= 12):
             flush(chunk); chunk, size = [], 0
         chunk.append(t); size += len(t) + len(SEP)
     flush(chunk)
@@ -198,7 +198,7 @@ def _translate_fresh(todo, out):
         fresh = {}
         # Batched requests first (far fewer calls -> no rate-limit wall),
         # then individual fallbacks for whatever remains.
-        for name, fn in (("google", _via_google), ("argos", _via_argos)):
+        for name, fn in (("microsoft", _via_microsoft), ("mymemory", _via_mymemory), ("google", _via_google), ("argos", _via_argos)):
             remaining = [t for t in todo if t not in fresh]
             if not remaining:
                 break
@@ -214,3 +214,24 @@ def _translate_fresh(todo, out):
         if fresh:
             _cache_put(fresh, "auto")
     return out
+
+
+_ms_token = {"value": "", "exp": 0}
+_EDGE_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0"
+
+def _via_microsoft(text):
+    if time.time() > _ms_token["exp"]:
+        req = urllib.request.Request("https://edge.microsoft.com/translate/auth", headers={"User-Agent": _EDGE_UA})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            _ms_token["value"] = r.read().decode().strip()
+        _ms_token["exp"] = time.time() + 480
+    body = json.dumps([{"Text": text[:4500]}]).encode()
+    req = urllib.request.Request(
+        "https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=ar",
+        data=body,
+        headers={"Authorization": "Bearer " + _ms_token["value"], "Content-Type": "application/json", "User-Agent": _EDGE_UA})
+    with urllib.request.urlopen(req, timeout=12) as r:
+        data = json.loads(r.read().decode())
+    return (data[0]["translations"][0]["text"] or "").strip()
+
+PROVIDERS.insert(0, ("microsoft", _via_microsoft))
