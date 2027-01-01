@@ -12,10 +12,12 @@ jobs:
           if [ ! -f AI-TECH-RADAR-v2.zip ]; then exit 0; fi
           mkdir -p /tmp/pkg
           unzip -o AI-TECH-RADAR-v2.zip -d /tmp/pkg
-          rm -rf /tmp/pkg/.github/workflows
-          test -f /tmp/pkg/index.html
+          SRC=/tmp/pkg
+          if [ -d /tmp/pkg/AI-TECH-RADAR ]; then SRC=/tmp/pkg/AI-TECH-RADAR; fi
+          rm -rf "$SRC/.github/workflows"
+          test -f "$SRC/index.html"
           find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name AI-TECH-RADAR-v2.zip -exec rm -rf {} +
-          cp -a /tmp/pkg/. .
+          cp -a "$SRC/." .
           rm -f AI-TECH-RADAR-v2.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
