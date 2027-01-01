@@ -198,7 +198,7 @@ def _translate_fresh(todo, out):
         fresh = {}
         # Batched requests first (far fewer calls -> no rate-limit wall),
         # then individual fallbacks for whatever remains.
-        for name, fn in (("microsoft", _via_microsoft), ("mymemory", _via_mymemory), ("google", _via_google), ("argos", _via_argos)):
+        for name, fn in (("song", _via_song), ("doc", _via_doc), ("microsoft", _via_microsoft), ("mymemory", _via_mymemory)):
             remaining = [t for t in todo if t not in fresh]
             if not remaining:
                 break
@@ -235,3 +235,25 @@ def _via_microsoft(text):
     return (data[0]["translations"][0]["text"] or "").strip()
 
 PROVIDERS.insert(0, ("microsoft", _via_microsoft))
+
+
+def _via_song(text):
+    url = ("https://t.song.work/api?from=en&to=ar&text="
+           + urllib.parse.quote(text[:4500]))
+    return (_get_json(url).get("result") or "").strip()
+
+def _via_doc(text):
+    body = json.dumps({"text": text[:4500], "source_lang": "EN",
+                       "target_lang": "AR"}).encode()
+    req = urllib.request.Request(
+        "https://doc-translate.com/api/relay/translate", data=body,
+        headers={"Content-Type": "application/json", "User-Agent": "AI-TECH-RADAR/4.0"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        data = json.loads(r.read().decode())
+    out = data.get("data") or ""
+    if not out and data.get("translations"):
+        out = data["translations"][0].get("text", "")
+    return (out or "").strip()
+
+PROVIDERS.insert(0, ("doc", _via_doc))
+PROVIDERS.insert(0, ("song", _via_song))
