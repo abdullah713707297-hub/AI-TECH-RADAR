@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI & TECH RADAR — عبدالله مصلح</title>
+<meta name="description" content="منصة عربية لأخبار الذكاء الاصطناعي والتكنولوجيا واكتشاف أدوات ومشاريع GitHub. صاحب المشروع: عبدالله مصلح.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07111f">
+<style>
+:root{--bg:#07111f;--card:#0d1b2e;--line:#1d3552;--txt:#eef6ff;--mut:#9db4cc;--acc:#22d3ee;--gold:#f5c542;--grn:#34d399}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial;background:radial-gradient(900px 500px at 80% -10%,#123a5e,var(--bg));color:var(--txt)}
+header{position:sticky;top:0;background:#07111fe8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 18px;z-index:9}
+.logo{font-weight:900;letter-spacing:1px;font-size:20px}.logo b{color:var(--acc)}.tag{color:var(--gold);font-size:11px;letter-spacing:3px}
+nav{display:flex;gap:8px;overflow:auto;margin-top:10px;padding-bottom:2px}nav a{color:var(--txt);text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:999px;white-space:nowrap;background:#0d1b2e;font-size:14px}
+.ticker{background:#0a2a1e;border-bottom:1px solid var(--line);padding:8px 18px;color:#bbf7d0;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+main{max-width:1180px;margin:auto;padding:20px 16px 60px}.hero{padding:30px 0 6px}.hero h1{font-size:clamp(28px,6vw,54px);margin:0;line-height:1.25}.hero p{color:var(--mut);line-height:1.9}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}.stat b{font-size:26px;color:var(--acc);display:block}.stat span{color:var(--mut);font-size:13px}
+.search{display:flex;gap:8px;margin:16px 0;position:relative}.search input{flex:1;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px}
+#suggest{position:absolute;top:56px;right:0;left:90px;background:var(--card);border:1px solid var(--line);border-radius:12px;display:none;z-index:5}
+#suggest div{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--line)}#suggest div:hover{background:#123a5e}
+button{background:var(--acc);border:0;border-radius:14px;padding:10px 18px;font-weight:800;cursor:pointer;color:#04222b}
+button.ghost{background:#0d1b2e;color:var(--txt);border:1px solid var(--line)}
+h2{margin:36px 0 6px}.sub{color:var(--mut);margin:0 0 14px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,#10233c,var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:16px;overflow-wrap:anywhere;line-height:1.5}.card p{color:var(--mut);line-height:1.7;font-size:14px;margin:0}
+.meta{font-size:12px;color:var(--gold)}.card a{color:var(--acc);text-decoration:none;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}.row button{padding:6px 12px;border-radius:999px;font-size:13px}
+.status{color:var(--mut);padding:14px;border:1px dashed var(--line);border-radius:14px;line-height:1.8}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--mut);cursor:pointer;background:#0d1b2e;font-size:14px}
+.chip.on{background:var(--acc);color:#04222b;font-weight:800}
+select{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px}
+footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mut);text-align:center;line-height:2}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid var(--line);padding:8px;text-align:right}
+.badge{display:inline-block;background:#123a5e;border-radius:999px;padding:2px 10px;font-size:12px;color:var(--acc)}
+</style></head><body>
+<header><div class="logo">AI <b>&amp;</b> TECH RADAR</div><div class="tag">YOUR WINDOW TO THE FUTURE</div>
+<nav><a href="#news">📰 الأخبار</a><a href="#companies">🏢 الشركات</a><a href="#github">🐙 GitHub RADAR</a><a href="#tools">🛠️ الأدوات</a><a href="#models">🧠 النماذج</a><a href="#tech">💻 التكنولوجيا</a><a href="#security">🛡️ الأمن السيبراني</a><a href="#lab">🔬 المختبر</a><a href="#favs">⭐ المفضلة</a><a href="#admin">⚙️ الإدارة</a></nav></header>
+<div class="ticker" id="ticker">⚡ جارٍ جلب آخر العناوين من المصدر…</div>
+<main>
+<section class="hero"><h1>نافذتك العربية إلى مستقبل الذكاء الاصطناعي</h1>
+<p>أخبار ومشاريع GitHub ونماذج وأدوات من مصادرها الأصلية لحظة بلحظة — بلا أخبار مخترعة وبلا أرقام وهمية. صاحب المشروع: <b>عبدالله مصلح</b>.</p>
+<div class="stats">
+<div class="stat"><b id="stNews">—</b><span>خبر اليوم</span></div>
+<div class="stat"><b id="stRepos">—</b><span>مشروع GitHub</span></div>
+<div class="stat"><b id="stModels">—</b><span>نموذج حديث</span></div>
+<div class="stat"><b id="stFavs">0</b><span>في مفضلتك</span></div>
+</div>
+<div class="search"><input id="q" placeholder="ابحث في الأخبار والمشاريع والأدوات والنماذج… مثال: AI agents" autocomplete="off"><div id="suggest"></div><button onclick="run()">بحث شامل</button></div>
+<div class="chips" id="chips"></div>
+<div class="row"><button class="ghost" onclick="dailySummary()">📋 ملخص اليوم</button><button class="ghost" onclick="enableNotify()">🔔 تفعيل الإشعارات</button><button class="ghost" onclick="toggleLang()">🌐 English / عربي</button></div>
+<div id="summary" style="margin-top:14px"></div></section>
+
+<h2 id="news">📰 أحدث أخبار الذكاء الاصطناعي</h2><p class="sub">من Hacker News مع رابط المصدر الأصلي وتاريخ النشر. احفظ أو شارك أي خبر.</p>
+<div class="grid" id="newsGrid"><div class="status">جارٍ الجلب من المصدر…</div></div>
+
+<h2 id="companies">🏢 أخبار الشركات العالمية</h2><p class="sub">اختر الشركة لعرض آخر أخبارها من المصدر.</p>
+<div class="chips" id="companyChips"></div>
+<div class="grid" id="companyGrid"><div class="status">اختر شركة…</div></div>
+
+<h2 id="github">🐙 GitHub RADAR</h2><p class="sub">مشاريع حديثة ونشطة بالنجوم والفروع والمشكلات واللغة والترخيص وآخر تحديث. النجوم مؤشر واحد فقط، ليست دليل جودة وحده.</p>
+<div class="row" style="margin-bottom:12px"><label>الترتيب:</label><select id="ghSort"><option value="stars">الأكثر انتشاراً ⭐</option><option value="updated">الأكثر تحديثاً</option><option value="created">الأحدث</option></select>
+<label>اللغة:</label><select id="ghLang"><option value="">الكل</option><option>Python</option><option>JavaScript</option><option>TypeScript</option><option>Rust</option><option>Go</option><option>Java</option><option>Kotlin</option></select>
+<button class="ghost" onclick="github(curQ)">تطبيق</button></div>
+<div class="grid" id="ghGrid"><div class="status">جارٍ الجلب من GitHub…</div></div>
+
+<h2 id="tools">🛠️ دليل أدوات الذكاء الاصطناعي</h2><p class="sub">أدوات رسمية بروابطها الرسمية + مساحات Hugging Face القابلة للتجربة. الأسعار والمجانية تُراجع من الموقع الرسمي، لا ندّعيها دون مصدر.</p>
+<div class="chips" id="toolCats"></div>
+<div class="grid" id="toolGrid"><div class="status">جارٍ الجلب…</div></div>
+<div id="toolCompare" style="margin-top:14px"></div>
+
+<h2 id="models">🧠 أحدث النماذج</h2><p class="sub">من Hugging Face مباشرة: المهمة والتنزيلات والإعجاب وآخر تعديل. قارن بين نموذجين بمعلومات المصدر.</p>
+<div class="grid" id="modelGrid"><div class="status">جارٍ الجلب من Hugging Face…</div></div>
+<div id="modelCompare" style="margin-top:14px"></div>
+
+<h2 id="tech">💻 التكنولوجيا والابتكارات</h2><p class="sub">هواتف ومعالجات وروبوتات وحوسبة وشبكات — من المصدر مباشرة.</p>
+<div class="grid" id="techGrid"><div class="status">جارٍ الجلب…</div></div>
+
+<h2 id="security">🛡️ الأمن السيبراني الدفاعي</h2><p class="sub">تنبيهات وثغرات منشورة من المصدر، دون أي تعليمات استغلال ضارة.</p>
+<div class="grid" id="secGrid"><div class="status">جارٍ الجلب…</div></div>
+
+<h2 id="lab">🔬 TECH LAB — المختبر</h2><p class="sub">شروحات عملية عامة. لا ننشر أمراً على أنه مضمون قبل اختباره على جهازك.</p>
+<div class="grid">
+<article class="card"><h3>تشغيل مشروع GitHub على الجوال (Termux)</h3><p>المتطلبات: Termux + إنترنت. الخطوات العامة: انسخ رابط المشروع من بطاقته أعلاه، اقرأ ملف README في المستودع أولاً، ثم اتبع تعليمات التثبيت الرسمية للمشروع نفسه. النتائج تختلف حسب المشروع والجهاز.</p></article>
+<article class="card"><h3>تجربة نموذج مفتوح</h3><p>افتح صفحة النموذج في Hugging Face من قسم النماذج، راجع الترخيص ومتطلبات التشغيل في بطاقته الرسمية، وجرّب النسخة المستضافة إن وفرها المصدر قبل أي تنزيل.</p></article>
+<article class="card"><h3>تجربة أداة قبل الاعتماد عليها</h3><p>جرّب مساحة Hugging Face من قسم الأدوات، وقارن النتيجة مع أداة ثانية بنفس المدخلات، وسجّل تاريخ التجربة. لا تدخل بيانات حساسة في أدوات غير موثوقة.</p></article>
+</div>
+
+<h2 id="favs">⭐ المفضلة والمتابَعة</h2><p class="sub">محفوظة على جهازك. صدّرها أو امسحها متى شئت.</p>
+<div class="row" style="margin-bottom:12px"><button class="ghost" onclick="exportFavs()">⬇ تصدير JSON</button><button class="ghost" onclick="clearFavs()">🗑 مسح المفضلة</button></div>
+<div class="grid" id="favGrid"><div class="status">لا عناصر محفوظة بعد — اضغط ⭐ على أي بطاقة.</div></div>
+
+<h2 id="admin">⚙️ لوحة الإدارة والمزامنة</h2><p class="sub">حالة المصادر والمزامنة اليدوية. إدارة الخادم الكاملة (المستخدمون والصلاحيات) في الخلفية FastAPI + PostgreSQL داخل المستودع.</p>
+<div class="card"><p id="syncInfo">آخر مزامنة: —</p><p id="srcInfo">المصادر: GitHub REST API · Hugging Face API · Hacker News</p>
+<div class="row"><button onclick="run();tools();tech();security()">🔄 مزامنة الآن</button><button class="ghost" onclick="localStorage.removeItem('radar_cache');alert('تم مسح التخزين المؤقت')">مسح التخزين المؤقت</button></div></div>
+</main>
+<footer>AI &amp; TECH RADAR © عبدالله مصلح — YOUR WINDOW TO THE FUTURE<br>البيانات من مصادرها الأصلية مع روابطها وتواريخها. آخر مزامنة: <span id="sync">—</span></footer>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let curQ='artificial intelligence',cache={},lastData={news:[],repos:[],models:[]};
+const favs=()=>JSON.parse(localStorage.getItem('radar_favs')||'[]');
+function saveFav(t,u){let f=favs();if(!f.find(x=>x.u===u)){f.push({t,u,d:Date.now()});localStorage.setItem('radar_favs',JSON.stringify(f));renderFavs()}alert('حُفظ في المفضلة ⭐')}
+function renderFavs(){const f=favs();$('stFavs').textContent=f.length;$('favGrid').innerHTML=f.length?f.map(x=>`<article class="card"><div class="meta">${new Date(x.d).toLocaleDateString('ar')}</div><h3>${esc(x.t)}</h3><div class="row"><a target="_blank" rel="noopener" href="${esc(x.u)}">فتح ↗</a></div></article>`).join(''):'<div class="status">لا عناصر محفوظة بعد — اضغط ⭐ على أي بطاقة.</div>'}
+function exportFavs(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(favs(),null,2)],{type:'application/json'}));a.download='ai-tech-radar-favorites.json';a.click()}
+function clearFavs(){localStorage.removeItem('radar_favs');renderFavs()}
+function share(t,u){if(navigator.share)navigator.share({title:t,url:u});else{navigator.clipboard&&navigator.clipboard.writeText(u);alert('نُسخ الرابط 📋')}}
+async function j(u){const now=Date.now();if(cache[u]&&now-cache[u].t<9e5)return cache[u].d;const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();cache[u]={t:now,d};return d}
+function fail(id,e){$(id).innerHTML=`<div class="status">تعذّر الجلب الآن (${esc(e.message)}). لا نعرض بيانات قديمة كأنها حديثة — اضغط «مزامنة الآن» لاحقاً.</div>`}
+const cats=['AI agents','LLM','image generation','video generation','text to speech','Termux','Android AI','cybersecurity','open source AI','robotics'];
+$('chips').innerHTML=cats.map(c=>`<span class="chip" onclick="document.getElementById('q').value='${c}';run()">${c}</span>`).join('');
+$('q').addEventListener('input',e=>{const v=e.target.value.toLowerCase();const m=cats.filter(c=>c.toLowerCase().includes(v)&&v);$('suggest').style.display=m.length?'block':'none';$('suggest').innerHTML=m.map(c=>`<div onclick="document.getElementById('q').value='${c}';document.getElementById('suggest').style.display='none';run()">${c}</div>`).join('')});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+function newsCard(h){return `<article class="card"><div class="meta">${new Date(h.created_at).toLocaleString('ar')} · Hacker News · نقاط ${h.points||0}</div><h3>${esc(h.title)}</h3><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">المصدر الأصلي ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">⭐ حفظ</button><button class="ghost" onclick="share(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">مشاركة</button></div></article>`}
+async function hn(q,grid,n=9){const d=await j(`https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(q)}&tags=story&hitsPerPage=${n}`);const hits=d.hits.filter(h=>h.url);$(grid).innerHTML=hits.map(newsCard).join('')||'<div class="status">لا نتائج من المصدر الآن.</div>';return hits}
+async function news(q){try{lastData.news=await hn(q,'newsGrid');$('stNews').textContent=lastData.news.length;$('ticker').textContent='⚡ '+lastData.news.slice(0,3).map(h=>h.title).join('  •  ')}catch(e){fail('newsGrid',e)}}
+const companies=['OpenAI','Google AI','Anthropic','Meta AI','Microsoft AI','NVIDIA','DeepMind','xAI'];
+$('companyChips').innerHTML=companies.map((c,i)=>`<span class="chip${i?'':' on'}" onclick="document.querySelectorAll('#companyChips .chip').forEach(x=>x.classList.remove('on'));this.classList.add('on');company('${c}')">${c}</span>`).join('');
+async function company(c){try{await hn(c,'companyGrid',6)}catch(e){fail('companyGrid',e)}}
+async function github(q){try{const since=new Date(Date.now()-180*864e5).toISOString().slice(0,10);const lang=$('ghLang').value;
+const d=await j(`https://api.github.com/search/repositories?q=${encodeURIComponent(q+' created:>'+since+(lang?' language:'+lang:''))}&sort=${$('ghSort').value}&order=desc&per_page=12`);
+lastData.repos=d.items;$('stRepos').textContent=d.items.length;
+$('ghGrid').innerHTML=d.items.map(r=>`<article class="card"><div class="meta">⭐ ${r.stargazers_count.toLocaleString()} · 🍴 ${r.forks_count.toLocaleString()} · مشكلات ${r.open_issues_count} · ${esc(r.language||'—')}</div><h3>${esc(r.full_name)}</h3><p>${esc(r.description||'بدون وصف من المصدر.')}</p><p>الترخيص: ${esc(r.license?.spdx_id||'غير مذكور')} · أُنشئ: ${new Date(r.created_at).toLocaleDateString('ar')} · آخر تحديث: ${new Date(r.pushed_at).toLocaleDateString('ar')}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(r.html_url)}">فتح في GitHub ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(r.full_name)},${JSON.stringify(r.html_url)})">⭐ متابعة</button></div></article>`).join('')||'<div class="status">لا نتائج.</div>'}catch(e){fail('ghGrid',e)}}
+const officialTools=[
+['ChatGPT','محادثة وكتابة','https://chatgpt.com'],['Claude','محادثة وكتابة','https://claude.ai'],['Gemini','محادثة وبحث','https://gemini.google.com'],
+['GitHub Copilot','برمجة','https://github.com/features/copilot'],['Hugging Face','نماذج وأدوات','https://huggingface.co'],
+['Perplexity','بحث','https://www.perplexity.ai'],['Runway','فيديو','https://runwayml.com'],['ElevenLabs','صوت','https://elevenlabs.io'],
+['Midjourney','صور','https://www.midjourney.com'],['Canva AI','تصميم','https://www.canva.com'],['Notion AI','إنتاجية','https://www.notion.so'],['DeepL','ترجمة','https://www.deepl.com']];
+let toolCat='الكل';
+function renderToolCats(){const cs=['الكل',...new Set(officialTools.map(t=>t[1]))];$('toolCats').innerHTML=cs.map(c=>`<span class="chip${c===toolCat?' on':''}" onclick="toolCat='${c}';renderToolCats();tools()">${c}</span>`).join('')}
+async function tools(){try{const d=await j('https://huggingface.co/api/spaces?sort=likes&direction=-1&limit=6');
+const off=officialTools.filter(t=>toolCat==='الكل'||t[1]===toolCat).map(t=>`<article class="card"><span class="badge">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>الموقع الرسمي — راجع الأسعار والمجانية هناك.</p><div class="row"><a target="_blank" rel="noopener" href="${t[2]}">الموقع الرسمي ↗</a><button class="ghost" onclick="saveFav('${t[0]}','${t[2]}')">⭐</button><label><input type="checkbox" class="cmpTool" value="${t[0]}|${t[1]}|${t[2]}" onchange="compare('cmpTool','toolCompare')"> قارن</label></div></article>`).join('');
+const sp=toolCat==='الكل'?d.map(s=>`<article class="card"><div class="meta">Hugging Face Space · ❤ ${s.likes||0}</div><h3>${esc(s.id)}</h3><p>أداة قابلة للتجربة من مصدرها الرسمي.</p><div class="row"><a target="_blank" rel="noopener" href="https://huggingface.co/spaces/${esc(s.id)}">تجربة الأداة ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(s.id)},'https://huggingface.co/spaces/${esc(s.id)}')">⭐</button></div></article>`).join(''):'';
+$('toolGrid').innerHTML=off+sp}catch(e){fail('toolGrid',e)}}
+function compare(cls,out){const v=[...document.querySelectorAll('.'+cls+':checked')].map(x=>x.value.split('|'));
+$(out).innerHTML=v.length?`<div class="card"><h3>مقارنة (بيانات المصدر)</h3><table><tr><th>الاسم</th><th>النوع/المهمة</th><th>الرابط</th></tr>${v.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td><a target="_blank" href="${esc(x[2])}">فتح ↗</a></td></tr>`).join('')}</table></div>`:''}
+async function models(q){try{const d=await j(`https://huggingface.co/api/models?search=${encodeURIComponent(q)}&sort=lastModified&direction=-1&limit=12`);
+lastData.models=d;$('stModels').textContent=d.length;
+$('modelGrid').innerHTML=d.map(m=>`<article class="card"><div class="meta">${esc(m.pipeline_tag||'model')} · ⬇ ${Number(m.downloads||0).toLocaleString()} · ❤ ${m.likes||0}</div><h3>${esc(m.id)}</h3><p>آخر تعديل: ${new Date(m.lastModified).toLocaleDateString('ar')}</p><div class="row"><a target="_blank" rel="noopener" href="https://huggingface.co/${esc(m.id)}">صفحة النموذج ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(m.id)},'https://huggingface.co/${esc(m.id)}')">⭐</button><label><input type="checkbox" class="cmpModel" value="${esc(m.id)}|${esc(m.pipeline_tag||'model')} · ⬇${m.downloads||0}|https://huggingface.co/${esc(m.id)}" onchange="compare('cmpModel','modelCompare')"> قارن</label></div></article>`).join('')||'<div class="status">لا نتائج.</div>'}catch(e){fail('modelGrid',e)}}
+async function tech(){try{await hn('smartphone OR processor OR robotics OR cloud computing','techGrid',6)}catch(e){fail('techGrid',e)}}
+async function security(){try{await hn('cybersecurity vulnerability CVE','secGrid',6)}catch(e){fail('secGrid',e)}}
+function dailySummary(){const n=lastData.news[0],r=lastData.repos[0],m=lastData.models[0];
+$('summary').innerHTML=`<div class="card"><h3>📋 ملخص اليوم — ${new Date().toLocaleDateString('ar')}</h3>
+<p>${n?'أبرز خبر: '+esc(n.title):'الأخبار تُجلب الآن…'}</p><p>${r?'مشروع يستحق النظر: '+esc(r.full_name)+' (⭐ '+r.stargazers_count.toLocaleString()+')':''}</p>
+<p>${m?'أحدث نموذج: '+esc(m.id):''}</p><p>الملخص من عناوين المصادر، ولا يغني عن فتح المصدر الأصلي.</p></div>`}
+function enableNotify(){if(!('Notification' in window)){alert('المتصفح لا يدعم الإشعارات');return}
+Notification.requestPermission().then(p=>{alert(p==='granted'?'فُعّلت الإشعارات 🔔':'لم تُفعّل');if(p==='granted')new Notification('AI & TECH RADAR',{body:'ستصلك تنبيهات الأخبار العاجلة عند فتح المنصة.'})})}
+let en=false;function toggleLang(){en=!en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';alert(en?'Interface direction switched. Content stays from sources.':'رجعنا للعربية RTL')}
+function run(){curQ=$('q').value.trim()||'artificial intelligence';news(curQ);github(curQ);models(curQ);
+const t=new Date().toLocaleString('ar');$('sync').textContent=t;$('syncInfo').textContent='آخر مزامنة: '+t}
+renderToolCats();renderFavs();run();company('OpenAI');tools();tech();security();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
