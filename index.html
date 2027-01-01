@@ -36,33 +36,33 @@ footer{border-top:1px solid var(--line);padding:26px 16px;color:var(--mut);text-
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid var(--line);padding:8px;text-align:right}
 .badge{display:inline-block;background:#123a5e;border-radius:999px;padding:2px 10px;font-size:12px;color:var(--acc)}
 </style></head><body>
-<header><div class="logo">AI <b>&amp;</b> TECH RADAR</div><div class="tag">YOUR WINDOW TO THE FUTURE</div>
-<nav><a href="#news">📰 الأخبار</a><a href="#companies">🏢 الشركات</a><a href="#github">🐙 GitHub RADAR</a><a href="#tools">🛠️ الأدوات</a><a href="#models">🧠 النماذج</a><a href="#tech">💻 التكنولوجيا</a><a href="#security">🛡️ الأمن السيبراني</a><a href="#lab">🔬 المختبر</a><a href="#favs">⭐ المفضلة</a><a href="#official">✅ المصادر الرسمية</a><a href="#rising">🚀 الصاعدة</a><a href="#papers">🔬 الأبحاث</a><a href="#arabic">🇸🇦 أخبار عربية</a><a href="#digest">📋 ملخص اليوم</a><a href="#trending">🔥 الأكثر رواجاً</a><a href="#glossary">📖 القاموس</a><a href="#admin">⚙️ الإدارة</a></nav></header>
+<header><div class="logo">AI <b>&amp;</b> TECH RADAR</div><div class="tag">نافذتك إلى المستقبل</div>
+<nav><a href="#news">📰 الأخبار</a><a href="#companies">🏢 الشركات</a><a href="#github">🐙 رادار GitHub</a><a href="#tools">🛠️ الأدوات</a><a href="#models">🧠 النماذج</a><a href="#tech">💻 التكنولوجيا</a><a href="#security">🛡️ الأمن السيبراني</a><a href="#lab">🔬 المختبر التقني</a><a href="#repos">📚 مستودعات عبدالله</a><a href="#favs">⭐ المفضلة</a><a href="#official">✅ المصادر الرسمية</a><a href="#rising">🚀 الصاعدة</a><a href="#papers">🔬 الأبحاث</a><a href="#arabic">🇸🇦 أخبار عربية</a><a href="#digest">📋 ملخص اليوم</a><a href="#trending">🔥 الأكثر رواجاً</a><a href="#glossary">📖 القاموس</a><a href="#admin">⚙️ الإدارة</a></nav></header>
 <div class="ticker" id="ticker">⚡ جارٍ جلب آخر العناوين من المصدر…</div>
 <main>
 <section class="hero"><h1>نافذتك العربية إلى مستقبل الذكاء الاصطناعي</h1>
-<p>أخبار ومشاريع GitHub ونماذج وأدوات من مصادرها الأصلية لحظة بلحظة — بلا أخبار مخترعة وبلا أرقام وهمية. صاحب المشروع: <b>عبدالله مصلح</b>.</p>
+<p>أخبار ومشاريع GitHub ونماذج وأدوات من مصادرها الأصلية لحظة بلحظة، مترجمة كاملة إلى العربية مع إبقاء العنوان الأصلي ورابط المصدر — بلا أخبار مخترعة وبلا أرقام وهمية. صاحب المشروع: <b>عبدالله مصلح</b>.</p>
 <div class="stats">
 <div class="stat"><b id="stNews">—</b><span>خبر اليوم</span></div>
 <div class="stat"><b id="stRepos">—</b><span>مشروع GitHub</span></div>
 <div class="stat"><b id="stModels">—</b><span>نموذج حديث</span></div>
 <div class="stat"><b id="stArabic">—</b><span>خبر عربي</span></div><div class="stat"><b id="stFavs">0</b><span>في مفضلتك</span></div>
 </div>
-<div class="search"><input id="q" placeholder="ابحث في الأخبار والمشاريع والأدوات والنماذج… مثال: AI agents" autocomplete="off"><div id="suggest"></div><button onclick="run()">بحث شامل</button></div>
+<div class="search"><input id="q" placeholder="ابحث بالعربية في الأخبار والمشاريع والأدوات والنماذج… مثال: وكلاء" autocomplete="off"><div id="suggest"></div><button onclick="run()">بحث شامل</button></div>
 <div class="chips" id="chips"></div>
-<div class="row"><button class="ghost" onclick="dailySummary()">📋 ملخص اليوم</button><button class="ghost" onclick="enableNotify()">🔔 تفعيل الإشعارات</button><button class="ghost" onclick="toggleLang()">🌐 English / عربي</button></div>
+<div class="row"><button class="ghost" onclick="dailySummary()">📋 ملخص اليوم</button><button class="ghost" onclick="enableNotify()">🔔 تفعيل الإشعارات</button></div>
 <div id="summary" style="margin-top:14px"></div></section>
 
-<h2 id="news">📰 أحدث أخبار الذكاء الاصطناعي</h2><p class="sub">من Hacker News مع رابط المصدر الأصلي وتاريخ النشر. احفظ أو شارك أي خبر.</p>
+<h2 id="news">📰 أحدث أخبار الذكاء الاصطناعي</h2><p class="sub">مترجمة إلى العربية من Hacker News مع العنوان الأصلي ورابط المصدر وتاريخ النشر. احفظ أو شارك أي خبر.</p>
 <div class="grid" id="newsGrid"><div class="status">جارٍ الجلب من المصدر…</div></div>
 
-<h2 id="companies">🏢 أخبار الشركات العالمية</h2><p class="sub">اختر الشركة لعرض آخر أخبارها من المصدر.</p>
+<h2 id="companies">🏢 أخبار الشركات العالمية</h2><p class="sub">اختر الشركة لعرض آخر أخبارها مترجمة إلى العربية من المصدر.</p>
 <div class="chips" id="companyChips"></div>
 <div class="grid" id="companyGrid"><div class="status">اختر شركة…</div></div>
 
-<h2 id="github">🐙 GitHub RADAR</h2><p class="sub">مشاريع حديثة ونشطة بالنجوم والفروع والمشكلات واللغة والترخيص وآخر تحديث. النجوم مؤشر واحد فقط، ليست دليل جودة وحده.</p>
+<h2 id="github">🐙 رادار GitHub</h2><p class="sub">مشاريع حديثة ونشطة، وصفها مترجم إلى العربية، مع النجوم والفروع والمشكلات واللغة والترخيص وآخر تحديث. النجوم مؤشر واحد فقط، ليست دليل جودة وحده.</p>
 <div class="row" style="margin-bottom:12px"><label>الترتيب:</label><select id="ghSort"><option value="stars">الأكثر انتشاراً ⭐</option><option value="updated">الأكثر تحديثاً</option><option value="created">الأحدث</option></select>
-<label>اللغة:</label><select id="ghLang"><option value="">الكل</option><option>Python</option><option>JavaScript</option><option>TypeScript</option><option>Rust</option><option>Go</option><option>Java</option><option>Kotlin</option></select>
+<label>اللغة:</label><select id="ghLang"><option value="">الكل</option><option value="Python">بايثون</option><option value="JavaScript">جافا سكريبت</option><option value="TypeScript">تايب سكريبت</option><option value="Rust">راست</option><option value="Go">غو</option><option value="Java">جافا</option><option value="Kotlin">كوتلن</option></select>
 <button class="ghost" onclick="github(curQ)">تطبيق</button></div>
 <div class="grid" id="ghGrid"><div class="status">جارٍ الجلب من GitHub…</div></div>
 
@@ -81,7 +81,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid 
 <h2 id="security">🛡️ الأمن السيبراني الدفاعي</h2><p class="sub">تنبيهات وثغرات منشورة من المصدر، دون أي تعليمات استغلال ضارة.</p>
 <div class="grid" id="secGrid"><div class="status">جارٍ الجلب…</div></div>
 
-<h2 id="lab">🔬 TECH LAB — المختبر</h2><p class="sub">شروحات عملية عامة. لا ننشر أمراً على أنه مضمون قبل اختباره على جهازك.</p>
+<h2 id="lab">🔬 المختبر التقني</h2><p class="sub">شروحات عملية عامة. لا ننشر أمراً على أنه مضمون قبل اختباره على جهازك.</p>
 <div class="grid">
 <article class="card"><h3>تشغيل مشروع GitHub على الجوال (Termux)</h3><p>المتطلبات: Termux + إنترنت. الخطوات العامة: انسخ رابط المشروع من بطاقته أعلاه، اقرأ ملف README في المستودع أولاً، ثم اتبع تعليمات التثبيت الرسمية للمشروع نفسه. النتائج تختلف حسب المشروع والجهاز.</p></article>
 <article class="card"><h3>تجربة نموذج مفتوح</h3><p>افتح صفحة النموذج في Hugging Face من قسم النماذج، راجع الترخيص ومتطلبات التشغيل في بطاقته الرسمية، وجرّب النسخة المستضافة إن وفرها المصدر قبل أي تنزيل.</p></article>
@@ -89,13 +89,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid 
 </div>
 
 
-<h2 id="official">✅ أخبار المصادر الرسمية</h2><p class="sub">من مدونات الشركات الرسمية مباشرة عبر RSS — OpenAI وGoogle وDeepMind وMicrosoft وNVIDIA وHugging Face. موثّقة المصدر.</p>
+<h2 id="official">✅ أخبار المصادر الرسمية</h2><p class="sub">من مدونات الشركات الرسمية مباشرة عبر RSS، مترجمة إلى العربية مع العنوان الأصلي — OpenAI وGoogle وDeepMind وMicrosoft وNVIDIA وHugging Face. موثّقة المصدر.</p>
 <div class="grid" id="officialGrid"><div class="status">جارٍ الجلب من المصادر الرسمية…</div></div>
 
-<h2 id="rising">🚀 مشاريع GitHub الصاعدة بسرعة</h2><p class="sub">مشاريع جديدة ترتفع نجومها بسرعة (نجمة/يوم). مؤشر انتشار فقط، لا حكم جودة.</p>
+<h2 id="rising">🚀 مشاريع GitHub الصاعدة بسرعة</h2><p class="sub">مشاريع جديدة ترتفع نجومها بسرعة (نجمة/يوم)، وصفها مترجم إلى العربية. مؤشر انتشار فقط، لا حكم جودة.</p>
 <div class="grid" id="risingGrid"><div class="status">جارٍ الجلب من GitHub…</div></div>
 
-<h2 id="papers">🔬 أحدث أبحاث arXiv</h2><p class="sub">أوراق بحثية حديثة من arXiv مع المؤلفين والملخص الأصلي ورابط الورقة.</p>
+<h2 id="papers">🔬 أحدث أبحاث arXiv</h2><p class="sub">أوراق بحثية حديثة من arXiv، عنوانها وملخصها مترجمان إلى العربية مع الأصل والمؤلفين ورابط الورقة.</p>
 <div class="grid" id="paperGrid"><div class="status">جارٍ الجلب من arXiv…</div></div>
 
 <h2 id="arabic">🇸🇦 أخبار تقنية عربية</h2><p class="sub">من مصادر عربية عبر أخبار Google بالعربية — العنوان والناشر والتاريخ من المصدر، والرابط يفتح الخبر الأصلي.</p>
@@ -105,21 +105,26 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid 
 <h2 id="digest">📋 ملخص اليوم بالعربي</h2><p class="sub">أهم ما في كل المصادر في مكان واحد: عربي ورسمي وصاعد وأبحاث ورواج. ملخص من العناوين، لا يغني عن المصدر.</p>
 <div id="digestBox"><div class="status">جارٍ تجهيز الملخص…</div></div>
 
-<h2 id="trending">🔥 الأكثر رواجاً الآن</h2><p class="sub">أكثر قصص التقنية نقاشاً في العالم الآن من Hacker News، بالنقاط والتعليقات.</p>
+<h2 id="trending">🔥 الأكثر رواجاً الآن</h2><p class="sub">أكثر قصص التقنية نقاشاً في العالم الآن، مترجمة إلى العربية من Hacker News، بالنقاط والتعليقات.</p>
 <div class="grid" id="trendingGrid"><div class="status">جارٍ الجلب…</div></div>
 
 <h2 id="glossary">📖 قاموس الذكاء الاصطناعي بالعربي</h2><p class="sub">شرح مبسط من المنصة لأهم المصطلحات.</p>
 <div class="grid" id="glossaryGrid"><div class="status">جارٍ الجلب…</div></div>
+
+
+<h2 id="repos">📚 مستودعات ومراجع عبدالله المحفوظة</h2><p class="sub">كل القوائم التي أرسلها عبدالله وحُفظت له: حركة الواجهات والنصوص، استوديو الكرتون، مراجع التصميم، ومشاريع Google لتصميم Gemini. الروابط الأصلية لبعض القوائم كانت مقصوصة، فبطاقاتها تفتح بحث GitHub بالاسم بدل رابط مخترع.</p>
+<div class="chips" id="repoCats"></div>
+<div class="grid" id="repoGrid"></div>
 
 <h2 id="favs">⭐ المفضلة والمتابَعة</h2><p class="sub">محفوظة على جهازك. صدّرها أو امسحها متى شئت.</p>
 <div class="row" style="margin-bottom:12px"><button class="ghost" onclick="exportFavs()">⬇ تصدير JSON</button><button class="ghost" onclick="clearFavs()">🗑 مسح المفضلة</button></div>
 <div class="grid" id="favGrid"><div class="status">لا عناصر محفوظة بعد — اضغط ⭐ على أي بطاقة.</div></div>
 
 <h2 id="admin">⚙️ لوحة الإدارة والمزامنة</h2><p class="sub">حالة المصادر والمزامنة اليدوية. إدارة الخادم الكاملة (المستخدمون والصلاحيات) في الخلفية FastAPI + PostgreSQL داخل المستودع.</p>
-<div class="card"><p id="syncInfo">آخر مزامنة: —</p><p id="srcInfo">المصادر: GitHub · Hugging Face · Hacker News · مدونات رسمية RSS · arXiv</p>
+<div class="card"><p id="syncInfo">آخر مزامنة: —</p><p id="srcInfo">المصادر: GitHub · Hugging Face · Hacker News · مدونات رسمية RSS · arXiv · أخبار عربية — وكل المحتوى الأجنبي يُترجم إلى العربية تلقائياً</p>
 <div class="row"><button onclick="run();tools();tech();security()">🔄 مزامنة الآن</button><button class="ghost" onclick="localStorage.removeItem('radar_cache');alert('تم مسح التخزين المؤقت')">مسح التخزين المؤقت</button></div></div>
 </main>
-<footer>AI &amp; TECH RADAR © عبدالله مصلح — YOUR WINDOW TO THE FUTURE<br>البيانات من مصادرها الأصلية مع روابطها وتواريخها. آخر مزامنة: <span id="sync">—</span></footer>
+<footer>AI &amp; TECH RADAR © عبدالله مصلح — نافذتك إلى المستقبل<br>البيانات من مصادرها الأصلية مع روابطها وتواريخها. آخر مزامنة: <span id="sync">—</span></footer>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let curQ='artificial intelligence',cache={},lastData={news:[],repos:[],models:[]};
@@ -130,21 +135,23 @@ function exportFavs(){const a=document.createElement('a');a.href=URL.createObjec
 function clearFavs(){localStorage.removeItem('radar_favs');renderFavs()}
 function share(t,u){if(navigator.share)navigator.share({title:t,url:u});else{navigator.clipboard&&navigator.clipboard.writeText(u);alert('نُسخ الرابط 📋')}}
 async function j(u){const now=Date.now();if(cache[u]&&now-cache[u].t<9e5)return cache[u].d;const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();cache[u]={t:now,d};return d}
-function fail(id,e){$(id).innerHTML=`<div class="status">تعذّر الجلب الآن (${esc(e.message)}). لا نعرض بيانات قديمة كأنها حديثة — اضغط «مزامنة الآن» لاحقاً.</div>`}
-const cats=['AI agents','LLM','image generation','video generation','text to speech','Termux','Android AI','cybersecurity','open source AI','robotics'];
-$('chips').innerHTML=cats.map(c=>`<span class="chip" onclick="document.getElementById('q').value='${c}';run()">${c}</span>`).join('');
-$('q').addEventListener('input',e=>{const v=e.target.value.toLowerCase();const m=cats.filter(c=>c.toLowerCase().includes(v)&&v);$('suggest').style.display=m.length?'block':'none';$('suggest').innerHTML=m.map(c=>`<div onclick="document.getElementById('q').value='${c}';document.getElementById('suggest').style.display='none';run()">${c}</div>`).join('')});
+function fail(id,e){$(id).innerHTML='<div class="status">تعذّر الجلب الآن من المصدر. لا نعرض بيانات قديمة كأنها حديثة — اضغط «مزامنة الآن» لاحقاً.</div>'}
+const cats=[['وكلاء الذكاء الاصطناعي','AI agents'],['نماذج لغوية','LLM'],['توليد الصور','image generation'],['توليد الفيديو','video generation'],['تحويل النص إلى كلام','text to speech'],['أدوات Termux','Termux'],['ذكاء أندرويد','Android AI'],['الأمن السيبراني','cybersecurity'],['ذكاء مفتوح المصدر','open source AI'],['الروبوتات','robotics']];
+$('chips').innerHTML=cats.map(c=>`<span class="chip" onclick="document.getElementById('q').value='${c[0]}';run()">${c[0]}</span>`).join('');
+$('q').addEventListener('input',e=>{const v=e.target.value.trim();const m=cats.filter(c=>c[0].includes(v)&&v);$('suggest').style.display=m.length?'block':'none';$('suggest').innerHTML=m.map(c=>`<div onclick="document.getElementById('q').value='${c[0]}';document.getElementById('suggest').style.display='none';run()">${c[0]}</div>`).join('')});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
-function newsCard(h){return `<article class="card"><div class="meta">${new Date(h.created_at).toLocaleString('ar')} · Hacker News · نقاط ${h.points||0}</div><h3>${esc(h.title)}</h3><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">المصدر الأصلي ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">⭐ حفظ</button><button class="ghost" onclick="share(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">مشاركة</button></div></article>`}
-async function hn(q,grid,n=9){const d=await j(`https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(q)}&tags=story&hitsPerPage=${n}`);const hits=d.hits.filter(h=>h.url);$(grid).innerHTML=hits.map(newsCard).join('')||'<div class="status">لا نتائج من المصدر الآن.</div>';return hits}
-async function news(q){try{lastData.news=await hn(q,'newsGrid');$('stNews').textContent=lastData.news.length;$('ticker').textContent='⚡ '+lastData.news.slice(0,3).map(h=>h.title).join('  •  ')}catch(e){fail('newsGrid',e)}}
-const companies=['OpenAI','Google AI','Anthropic','Meta AI','Microsoft AI','NVIDIA','DeepMind','xAI'];
-$('companyChips').innerHTML=companies.map((c,i)=>`<span class="chip${i?'':' on'}" onclick="document.querySelectorAll('#companyChips .chip').forEach(x=>x.classList.remove('on'));this.classList.add('on');company('${c}')">${c}</span>`).join('');
+const arT=h=>h.title_ar||h.title;
+const origT=h=>h.title_ar&&h.title_ar!==h.title?`<p dir="ltr" style="text-align:left;font-size:12px">العنوان الأصلي: ${esc(h.title)}</p>`:'';
+function newsCard(h){return `<article class="card"><div class="meta">${new Date(h.published_at).toLocaleString('ar')} · هاكر نيوز · نقاط ${h.points||0}</div><h3>${esc(arT(h))}</h3>${origT(h)}<div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">المصدر الأصلي ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(arT(h))},${JSON.stringify(h.url)})">⭐ حفظ</button><button class="ghost" onclick="share(${JSON.stringify(arT(h))},${JSON.stringify(h.url)})">مشاركة</button></div></article>`}
+async function hn(q,grid,n=9){const d=await j('/api/news?n='+n+'&q='+encodeURIComponent(q));const hits=d.items;$(grid).innerHTML=hits.map(newsCard).join('')||'<div class="status">لا نتائج من المصدر الآن.</div>';return hits}
+async function news(q){try{lastData.news=await hn(q,'newsGrid');$('stNews').textContent=lastData.news.length;$('ticker').textContent='⚡ '+lastData.news.slice(0,3).map(h=>arT(h)).join('  •  ')}catch(e){fail('newsGrid',e)}}
+const companies=[['أوبن إيه آي','OpenAI'],['غوغل','Google AI'],['أنثروبيك','Anthropic'],['ميتا','Meta AI'],['مايكروسوفت','Microsoft AI'],['إنفيديا','NVIDIA'],['ديب مايند','DeepMind'],['إكس إيه آي','xAI']];
+$('companyChips').innerHTML=companies.map((c,i)=>`<span class="chip${i?'':' on'}" onclick="document.querySelectorAll('#companyChips .chip').forEach(x=>x.classList.remove('on'));this.classList.add('on');company('${c[1]}')">${c[0]}</span>`).join('');
 async function company(c){try{await hn(c,'companyGrid',6)}catch(e){fail('companyGrid',e)}}
-async function github(q){try{const since=new Date(Date.now()-180*864e5).toISOString().slice(0,10);const lang=$('ghLang').value;
-const d=await j(`https://api.github.com/search/repositories?q=${encodeURIComponent(q+' created:>'+since+(lang?' language:'+lang:''))}&sort=${$('ghSort').value}&order=desc&per_page=12`);
-lastData.repos=d.items;$('stRepos').textContent=d.items.length;
-$('ghGrid').innerHTML=d.items.map(r=>`<article class="card"><div class="meta">⭐ ${r.stargazers_count.toLocaleString()} · 🍴 ${r.forks_count.toLocaleString()} · مشكلات ${r.open_issues_count} · ${esc(r.language||'—')}</div><h3>${esc(r.full_name)}</h3><p>${esc(r.description||'بدون وصف من المصدر.')}</p><p>الترخيص: ${esc(r.license?.spdx_id||'غير مذكور')} · أُنشئ: ${new Date(r.created_at).toLocaleDateString('ar')} · آخر تحديث: ${new Date(r.pushed_at).toLocaleDateString('ar')}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(r.html_url)}">فتح في GitHub ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(r.full_name)},${JSON.stringify(r.html_url)})">⭐ متابعة</button></div></article>`).join('')||'<div class="status">لا نتائج.</div>'}catch(e){fail('ghGrid',e)}}
+async function github(q){try{const lang=$('ghLang').value;
+const d=await j('/api/github?days=180&sort='+$('ghSort').value+'&lang='+encodeURIComponent(lang)+'&q='+encodeURIComponent(q));
+lastData.repos=d.items.slice(0,12);$('stRepos').textContent=lastData.repos.length;
+$('ghGrid').innerHTML=lastData.repos.map(r=>`<article class="card"><div class="meta">⭐ ${r.stars.toLocaleString()} · 🍴 ${r.forks.toLocaleString()} · مشكلات ${r.open_issues} · ${esc(r.language||'—')}</div><h3 dir="ltr" style="text-align:right">${esc(r.name)}</h3><p>${esc(r.description_ar||r.description||'بدون وصف من المصدر.')}</p><p>🇸🇦 ${esc(r.arabic_summary||'')}</p><p>${(r.categories||[]).map(c=>'<span class="badge">'+esc(c)+'</span>').join(' ')}</p><p>الترخيص: ${esc(r.license||'غير مذكور')} · أُنشئ: ${new Date(r.created_at).toLocaleDateString('ar')} · آخر تحديث: ${new Date(r.last_push).toLocaleDateString('ar')}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(r.url)}">فتح في GitHub ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(r.name)},${JSON.stringify(r.url)})">⭐ متابعة</button></div></article>`).join('')||'<div class="status">لا نتائج.</div>'}catch(e){fail('ghGrid',e)}}
 const officialTools=[
 ['ChatGPT','محادثة وكتابة','https://chatgpt.com'],['Claude','محادثة وكتابة','https://claude.ai'],['Gemini','محادثة وبحث','https://gemini.google.com'],
 ['GitHub Copilot','برمجة','https://github.com/features/copilot'],['Hugging Face','نماذج وأدوات','https://huggingface.co'],
@@ -152,45 +159,55 @@ const officialTools=[
 ['Midjourney','صور','https://www.midjourney.com'],['Canva AI','تصميم','https://www.canva.com'],['Notion AI','إنتاجية','https://www.notion.so'],['DeepL','ترجمة','https://www.deepl.com']];
 let toolCat='الكل';
 function renderToolCats(){const cs=['الكل',...new Set(officialTools.map(t=>t[1]))];$('toolCats').innerHTML=cs.map(c=>`<span class="chip${c===toolCat?' on':''}" onclick="toolCat='${c}';renderToolCats();tools()">${c}</span>`).join('')}
-async function tools(){try{const d=await j('https://huggingface.co/api/spaces?sort=likes&direction=-1&limit=6');
+async function tools(){try{const dd=await j('/api/tools');const d=dd.items.slice(0,6);
 const off=officialTools.filter(t=>toolCat==='الكل'||t[1]===toolCat).map(t=>`<article class="card"><span class="badge">${esc(t[1])}</span><h3>${esc(t[0])}</h3><p>الموقع الرسمي — راجع الأسعار والمجانية هناك.</p><div class="row"><a target="_blank" rel="noopener" href="${t[2]}">الموقع الرسمي ↗</a><button class="ghost" onclick="saveFav('${t[0]}','${t[2]}')">⭐</button><label><input type="checkbox" class="cmpTool" value="${t[0]}|${t[1]}|${t[2]}" onchange="compare('cmpTool','toolCompare')"> قارن</label></div></article>`).join('');
-const sp=toolCat==='الكل'?d.map(s=>`<article class="card"><div class="meta">Hugging Face Space · ❤ ${s.likes||0}</div><h3>${esc(s.id)}</h3><p>أداة قابلة للتجربة من مصدرها الرسمي.</p><div class="row"><a target="_blank" rel="noopener" href="https://huggingface.co/spaces/${esc(s.id)}">تجربة الأداة ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(s.id)},'https://huggingface.co/spaces/${esc(s.id)}')">⭐</button></div></article>`).join(''):'';
+const sp=toolCat==='الكل'?d.map(s=>`<article class="card"><div class="meta">مساحة تجريبية في Hugging Face · ❤ ${s.likes||0}</div><h3 dir="ltr" style="text-align:right">${esc(s.name)}</h3><p>أداة قابلة للتجربة من مصدرها الرسمي.</p><div class="row"><a target="_blank" rel="noopener" href="${esc(s.url)}">تجربة الأداة ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(s.name)},${JSON.stringify(s.url)})">⭐</button></div></article>`).join(''):'';
 $('toolGrid').innerHTML=off+sp}catch(e){fail('toolGrid',e)}}
 function compare(cls,out){const v=[...document.querySelectorAll('.'+cls+':checked')].map(x=>x.value.split('|'));
 $(out).innerHTML=v.length?`<div class="card"><h3>مقارنة (بيانات المصدر)</h3><table><tr><th>الاسم</th><th>النوع/المهمة</th><th>الرابط</th></tr>${v.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td><a target="_blank" href="${esc(x[2])}">فتح ↗</a></td></tr>`).join('')}</table></div>`:''}
-async function models(q){try{const d=await j(`https://huggingface.co/api/models?search=${encodeURIComponent(q)}&sort=lastModified&direction=-1&limit=12`);
+async function models(q){try{const dd=await j('/api/models?q='+encodeURIComponent(q));const d=dd.items.slice(0,12);
 lastData.models=d;$('stModels').textContent=d.length;
-$('modelGrid').innerHTML=d.map(m=>`<article class="card"><div class="meta">${esc(m.pipeline_tag||'model')} · ⬇ ${Number(m.downloads||0).toLocaleString()} · ❤ ${m.likes||0}</div><h3>${esc(m.id)}</h3><p>آخر تعديل: ${new Date(m.lastModified).toLocaleDateString('ar')}</p><div class="row"><a target="_blank" rel="noopener" href="https://huggingface.co/${esc(m.id)}">صفحة النموذج ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(m.id)},'https://huggingface.co/${esc(m.id)}')">⭐</button><label><input type="checkbox" class="cmpModel" value="${esc(m.id)}|${esc(m.pipeline_tag||'model')} · ⬇${m.downloads||0}|https://huggingface.co/${esc(m.id)}" onchange="compare('cmpModel','modelCompare')"> قارن</label></div></article>`).join('')||'<div class="status">لا نتائج.</div>'}catch(e){fail('modelGrid',e)}}
+$('modelGrid').innerHTML=d.map(m=>`<article class="card"><div class="meta">${esc(m.task_ar||'نموذج ذكاء اصطناعي')} · ⬇ ${Number(m.downloads||0).toLocaleString()} · ❤ ${m.likes||0}</div><h3 dir="ltr" style="text-align:right">${esc(m.name)}</h3><p>آخر تعديل: ${new Date(m.last_modified).toLocaleDateString('ar')}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(m.url)}">صفحة النموذج ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(m.name)},${JSON.stringify(m.url)})">⭐</button><label><input type="checkbox" class="cmpModel" value="${esc(m.name)}|${esc(m.task_ar||'نموذج')} · ⬇${m.downloads||0}|${esc(m.url)}" onchange="compare('cmpModel','modelCompare')"> قارن</label></div></article>`).join('')||'<div class="status">لا نتائج.</div>'}catch(e){fail('modelGrid',e)}}
 async function tech(){try{await hn('smartphone OR processor OR robotics OR cloud computing','techGrid',6)}catch(e){fail('techGrid',e)}}
 async function security(){try{await hn('cybersecurity vulnerability CVE','secGrid',6)}catch(e){fail('secGrid',e)}}
 function dailySummary(){const n=lastData.news[0],r=lastData.repos[0],m=lastData.models[0];
 $('summary').innerHTML=`<div class="card"><h3>📋 ملخص اليوم — ${new Date().toLocaleDateString('ar')}</h3>
-<p>${n?'أبرز خبر: '+esc(n.title):'الأخبار تُجلب الآن…'}</p><p>${r?'مشروع يستحق النظر: '+esc(r.full_name)+' (⭐ '+r.stargazers_count.toLocaleString()+')':''}</p>
-<p>${m?'أحدث نموذج: '+esc(m.id):''}</p><p>الملخص من عناوين المصادر، ولا يغني عن فتح المصدر الأصلي.</p></div>`}
+<p>${n?'أبرز خبر: '+esc(arT(n)):'الأخبار تُجلب الآن…'}</p><p>${r?'مشروع يستحق النظر: '+esc(r.name)+' (⭐ '+r.stars.toLocaleString()+')':''}</p>
+<p>${m?'أحدث نموذج: '+esc(m.name):''}</p><p>الملخص من عناوين المصادر، ولا يغني عن فتح المصدر الأصلي.</p></div>`}
 function enableNotify(){if(!('Notification' in window)){alert('المتصفح لا يدعم الإشعارات');return}
 Notification.requestPermission().then(p=>{alert(p==='granted'?'فُعّلت الإشعارات 🔔':'لم تُفعّل');if(p==='granted')new Notification('AI & TECH RADAR',{body:'ستصلك تنبيهات الأخبار العاجلة عند فتح المنصة.'})})}
-let en=false;function toggleLang(){en=!en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';alert(en?'Interface direction switched. Content stays from sources.':'رجعنا للعربية RTL')}
-const AR2EN={'وكلاء':'AI agents','وكيل':'AI agents','صور':'image generation','فيديو':'video generation','صوت':'text to speech','روبوت':'robotics','أمن':'cybersecurity','برمجة':'coding assistant','نماذج':'LLM','عربي':'arabic AI','أندرويد':'Android AI','أتمتة':'automation AI'};
+const AR2EN={'وكلاء الذكاء الاصطناعي':'AI agents','نماذج لغوية':'LLM','توليد الصور':'image generation','توليد الفيديو':'video generation','تحويل النص إلى كلام':'text to speech','أدوات Termux':'Termux','ذكاء أندرويد':'Android AI','الأمن السيبراني':'cybersecurity','ذكاء مفتوح المصدر':'open source AI','الروبوتات':'robotics','وكلاء':'AI agents','وكيل':'AI agents','صور':'image generation','فيديو':'video generation','صوت':'text to speech','روبوت':'robotics','أمن':'cybersecurity','برمجة':'coding assistant','نماذج':'LLM','عربي':'arabic AI','أندرويد':'Android AI','أتمتة':'automation AI'};
 function run(){let v=$('q').value.trim();curQ=AR2EN[v]||v||'artificial intelligence';news(curQ);github(curQ);models(curQ);
 const t=new Date().toLocaleString('ar');$('sync').textContent=t;$('syncInfo').textContent='آخر مزامنة: '+t}
 
 async function official(){try{const d=await j('/api/official');
-$('officialGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">✅ ${esc(h.source)} · ${h.published_at?new Date(h.published_at).toLocaleDateString('ar'):''}</div><h3>${esc(h.title)}</h3><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">المصدر الرسمي ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">⭐ حفظ</button><button class="ghost" onclick="share(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">مشاركة</button></div></article>`).join('')||'<div class="status">لا أخبار رسمية الآن.</div>'}catch(e){fail('officialGrid',e)}}
+$('officialGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">✅ ${esc(h.source)} · ${h.published_at?new Date(h.published_at).toLocaleDateString('ar'):''}</div><h3>${esc(arT(h))}</h3>${origT(h)}<div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">المصدر الرسمي ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(arT(h))},${JSON.stringify(h.url)})">⭐ حفظ</button><button class="ghost" onclick="share(${JSON.stringify(arT(h))},${JSON.stringify(h.url)})">مشاركة</button></div></article>`).join('')||'<div class="status">لا أخبار رسمية الآن.</div>'}catch(e){fail('officialGrid',e)}}
 async function rising(){try{const d=await j('/api/rising?days=14');
-$('risingGrid').innerHTML=d.items.map(r=>`<article class="card"><div class="meta">🚀 ${r.stars_per_day} نجمة/يوم · ⭐ ${r.stars.toLocaleString()} · ${esc(r.language||'—')}</div><h3>${esc(r.name)}</h3><p>${esc(r.description||'بدون وصف من المصدر.')}</p><p>🇸🇦 ${esc(r.arabic_summary||'')}</p><p>${(r.categories||[]).map(c=>'<span class="badge">'+esc(c)+'</span>').join(' ')}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(r.url)}">فتح في GitHub ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(r.name)},${JSON.stringify(r.url)})">⭐ متابعة</button></div></article>`).join('')||'<div class="status">لا مشاريع صاعدة الآن.</div>'}catch(e){fail('risingGrid',e)}}
+$('risingGrid').innerHTML=d.items.map(r=>`<article class="card"><div class="meta">🚀 ${r.stars_per_day} نجمة/يوم · ⭐ ${r.stars.toLocaleString()} · ${esc(r.language||'—')}</div><h3 dir="ltr" style="text-align:right">${esc(r.name)}</h3><p>${esc(r.description_ar||r.description||'بدون وصف من المصدر.')}</p><p>🇸🇦 ${esc(r.arabic_summary||'')}</p><p>${(r.categories||[]).map(c=>'<span class="badge">'+esc(c)+'</span>').join(' ')}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(r.url)}">فتح في GitHub ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(r.name)},${JSON.stringify(r.url)})">⭐ متابعة</button></div></article>`).join('')||'<div class="status">لا مشاريع صاعدة الآن.</div>'}catch(e){fail('risingGrid',e)}}
 async function papers(){try{const d=await j('/api/papers?q='+encodeURIComponent(curQ));
-$('paperGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">🔬 arXiv · ${h.published_at?new Date(h.published_at).toLocaleDateString('ar'):''}</div><h3>${esc(h.title)}</h3><p>${esc(h.summary)}…</p><p>${esc((h.authors||[]).join('، '))}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">الورقة الأصلية ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">⭐ حفظ</button></div></article>`).join('')||'<div class="status">لا أبحاث الآن.</div>'}catch(e){fail('paperGrid',e)}}
+$('paperGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">🔬 arXiv · ${h.published_at?new Date(h.published_at).toLocaleDateString('ar'):''}</div><h3>${esc(arT(h))}</h3>${origT(h)}<p>${esc(h.summary_ar||h.summary)}…</p><p>المؤلفون: ${esc((h.authors||[]).join('، '))}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">الورقة الأصلية ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(arT(h))},${JSON.stringify(h.url)})">⭐ حفظ</button></div></article>`).join('')||'<div class="status">لا أبحاث الآن.</div>'}catch(e){fail('paperGrid',e)}}
 const arTopics=['الذكاء الاصطناعي','تقنية','أمن سيبراني','روبوتات','هواتف','برمجة'];
 $('arabicChips').innerHTML=arTopics.map((c,i)=>`<span class="chip${i?'':' on'}" onclick="document.querySelectorAll('#arabicChips .chip').forEach(x=>x.classList.remove('on'));this.classList.add('on');arabicNews('${c}')">${c}</span>`).join('');
 async function arabicNews(t){try{const d=await j('/api/arabic?q='+encodeURIComponent(t||'الذكاء الاصطناعي'));
 $('stArabic').textContent=d.items.length;
 $('arabicGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">🇸🇦 ${esc(h.publisher||'مصدر عربي')} · ${h.published_at?new Date(h.published_at).toLocaleString('ar'):''}</div><h3>${esc(h.title)}</h3><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">الخبر الأصلي ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">⭐ حفظ</button><button class="ghost" onclick="share(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">مشاركة</button></div></article>`).join('')||'<div class="status">لا أخبار عربية الآن.</div>'}catch(e){fail('arabicGrid',e)}}
 async function digest(){try{const d=await j('/api/digest');const names={arabic:'🇸🇦 عربي',official:'✅ رسمي',rising:'🚀 مشاريع صاعدة',papers:'🔬 أبحاث',trending:'🔥 رواج'};
-$('digestBox').innerHTML='<div class="card"><h3>ملخص '+new Date(d.generated_at).toLocaleString('ar')+'</h3>'+Object.keys(names).map(k=>'<p><b>'+names[k]+':</b> '+((d.sections[k]||[]).map(x=>esc(x.title||x.name)).join(' • ')||'تعذّر الجلب من المصدر')+'</p>').join('')+'<p>'+esc(d.note)+'</p></div>'}catch(e){fail('digestBox',e)}}
+$('digestBox').innerHTML='<div class="card"><h3>ملخص '+new Date(d.generated_at).toLocaleString('ar')+'</h3>'+Object.keys(names).map(k=>'<p><b>'+names[k]+':</b> '+((d.sections[k]||[]).map(x=>esc(x.title_ar||x.title||x.name)).join(' • ')||'تعذّر الجلب من المصدر')+'</p>').join('')+'<p>'+esc(d.note)+'</p></div>'}catch(e){fail('digestBox',e)}}
 async function trending(){try{const d=await j('/api/trending');
-$('trendingGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">🔥 نقاط ${h.points} · تعليقات ${h.comments} · Hacker News</div><h3>${esc(h.title)}</h3><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">المصدر ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">⭐ حفظ</button></div></article>`).join('')}catch(e){fail('trendingGrid',e)}}
+$('trendingGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">🔥 نقاط ${h.points} · تعليقات ${h.comments} · هاكر نيوز</div><h3>${esc(arT(h))}</h3>${origT(h)}<div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">المصدر ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(arT(h))},${JSON.stringify(h.url)})">⭐ حفظ</button></div></article>`).join('')}catch(e){fail('trendingGrid',e)}}
 async function glossary(){try{const d=await j('/api/glossary');
-$('glossaryGrid').innerHTML=d.items.map(x=>`<article class="card"><h3>${esc(x.term)}</h3><p>${esc(x.arabic)}</p></article>`).join('')}catch(e){fail('glossaryGrid',e)}}
+$('glossaryGrid').innerHTML=d.items.map(x=>`<article class="card"><h3>${esc(x.term_ar||x.term)} <span class="badge">${esc(x.term)}</span></h3><p>${esc(x.arabic)}</p></article>`).join('')}catch(e){fail('glossaryGrid',e)}}
 renderToolCats();renderFavs();official();rising();papers();arabicNews();digest();trending();glossary();run();company('OpenAI');tools();tech();security();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+const REPOS=[
+['حركة الواجهات','AffectUI','حركة واجهات ذكية',''],['حركة الواجهات','NumberFlow','عدّادات أرقام متحركة بسلاسة',''],['حركة الواجهات','Magic UI','مكونات واجهة متحركة جاهزة',''],['حركة الواجهات','dnd kit','سحب وإفلات في الواجهات',''],['حركة الواجهات','Bézier Easing','منحنيات تسارع الحركة',''],['حركة الواجهات','Motion','مكتبة حركة الواجهات الأشهر',''],['حركة الواجهات','React Bits','مكونات React متحركة',''],['حركة الواجهات','Animate UI','مكونات واجهة بالحركة',''],['حركة الواجهات','Liquid Glass React','زجاج سائل للواجهات',''],['حركة الواجهات','GSAP','حركة احترافية للويب','https://github.com/greensock/GSAP'],
+['استوديو الكرتون','Remotion','فيديو برمجي بـReact','https://github.com/remotion-dev/remotion'],['استوديو الكرتون','Motion Canvas','رسوم متحركة برمجية','https://github.com/motion-canvas/motion-canvas'],['استوديو الكرتون','Matter.js','فيزياء ثنائية الأبعاد','https://github.com/liabru/matter-js'],['استوديو الكرتون','Three.js','ثلاثي الأبعاد في المتصفح','https://github.com/mrdoob/three.js'],['استوديو الكرتون','p5.js','رسم وحركة إبداعية','https://github.com/processing/p5.js'],['استوديو الكرتون','Konva','رسم تفاعلي على Canvas','https://github.com/konvajs/konva'],['استوديو الكرتون','Anime.js','حركة خفيفة سريعة','https://github.com/juliangarnier/anime'],['استوديو الكرتون','Lottie','تشغيل رسوم Lottie','https://github.com/airbnb/lottie-web'],['استوديو الكرتون','Two.js','رسم ثنائي الأبعاد','https://github.com/jonobr1/two.js'],['استوديو الكرتون','Zdog','ثلاثي أبعاد مسطح مرح','https://github.com/metafizzy/zdog'],['استوديو الكرتون','HyperFrames','إطارات فيديو بالذكاء','https://github.com/heygen-com/hyperframes'],['استوديو الكرتون','Stickman Video Director','إخراج فيديو عصيّات','https://github.com/doorlessai/stickman-video-director'],['استوديو الكرتون','Bang Motion','حركة كرتونية','https://github.com/bangtutorial/bang-motion'],['استوديو الكرتون','Motion Design Skills','مهارات تصميم حركة للوكلاء','https://github.com/iamsaipreetham/motion-design-skills'],['استوديو الكرتون','Antigravity Animation Skill','مهارة حركات للوكلاء','https://github.com/omnieditxstudio-IT/antigravity-animation-skill'],
+['مراجع التصميم','recordmee.com','برومبتات مواقع ثلاثية وحركة تمرير','https://recordmee.com'],['مراجع التصميم','design.recordmee.com','إلهام شريط التنقل','https://design.recordmee.com'],['مراجع التصميم','3d.recordmee.com','عناصر واجهة جاهزة','https://3d.recordmee.com'],['مراجع التصميم','shadcn.com','خلفيات ومكونات متحركة','https://shadcn.com'],['مراجع التصميم','cta.gallery','أزرار دعوة لاتخاذ إجراء','https://cta.gallery'],['مراجع التصميم','styles.refero.design','أنماط منتجات حقيقية','https://styles.refero.design'],['مراجع التصميم','affectui.com','مرجع تصميم وحركة','https://affectui.com'],['مراجع التصميم','motionin.design','حركة في التصميم','https://motionin.design'],['مراجع التصميم','inspora.design','إلهام تصميم','https://inspora.design'],['مراجع التصميم','shotreel.app','لقطات منتجات','https://shotreel.app'],['مراجع التصميم','landdding.com','صفحات هبوط','https://landdding.com'],['مراجع التصميم','recent.design','أحدث التصاميم','https://recent.design'],['مراجع التصميم','neaticons.com','أيقونات أنيقة','https://neaticons.com'],['مراجع التصميم','scrolltide.co','حركة تمرير','https://scrolltide.co'],['مراجع التصميم','theinternetdesigns.com','تصاميم الإنترنت','https://theinternetdesigns.com'],['مراجع التصميم','rolldot.dev','مرجع تصميم للمطورين','https://rolldot.dev'],
+['تصميم Gemini','DESIGN.md','هوية بصرية يقرأها أي وكيل تصميم','https://github.com/google-labs-code/design.md'],['تصميم Gemini','Gemini Frontend Design','واجهات احترافية بلا قوالب','https://github.com/google-gemini/demolab'],['تصميم Gemini','Stitch Skills','استخراج أسلوب موقع وتحسين برومبت','https://github.com/google-labs-code/stitch-skills'],['تصميم Gemini','Modern Web Guidance','حركات وانتقالات حديثة خفيفة','https://github.com/GoogleChrome/modern-web-guidance'],
+['قوائم محفوظة','تحريك نصوص الويب (8 مكتبات)','قائمة عبدالله المحفوظة لتحريك النصوص؛ أسماء روابطها كانت مقصوصة',''],['قوائم محفوظة','محاكاة واختبار الروبوتات','مستودعات محاكاة الروبوتات قبل بنائها؛ روابطها مقصوصة',''],['قوائم محفوظة','بناء موقع من الصفر (15 مستودعاً)','تصميم وبناء وتنسيق وخطوط وأيقونات وحركة وثلاثي أبعاد وقواعد بيانات واختبار وسرعة ونشر وتحليل؛ روابطها مقصوصة','']
+];
+function renderRepos(cat){const items=REPOS.filter(r=>!cat||r[0]===cat);$('repoGrid').innerHTML=items.map(r=>{const url=r[3]||('https://github.com/search?q='+encodeURIComponent(r[1])+'&type=repositories');return `<article class="card"><div class="meta">📚 ${esc(r[0])}</div><h3 dir="ltr" style="text-align:right">${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(url)}">فتح ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(r[1])},${JSON.stringify(url)})">⭐ حفظ</button></div></article>`}).join('')}
+(function(){const cats=['الكل',...new Set(REPOS.map(r=>r[0]))];$('repoCats').innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" onclick="document.querySelectorAll('#repoCats .chip').forEach(x=>x.classList.remove('on'));this.classList.add('on');renderRepos(${JSON.stringify(c==='الكل'?'':c)})">${c} (${c==='الكل'?REPOS.length:REPOS.filter(r=>r[0]===c).length})</button>`).join('');renderRepos('')})();
+
 </script></body></html>

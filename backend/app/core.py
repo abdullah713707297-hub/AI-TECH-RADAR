@@ -5,7 +5,7 @@ from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse, urlunparse
 
 CATEGORIES = {
-    "AI Agents": ["agent", "autonomous", "crewai", "autogen"],
+    "وكلاء الذكاء الاصطناعي": ["agent", "autonomous", "crewai", "autogen"],
     "توليد الصور": ["image generation", "stable diffusion", "text-to-image"],
     "توليد الفيديو": ["video generation", "text-to-video"],
     "توليد الصوت": ["text-to-speech", "tts", "voice cloning"],

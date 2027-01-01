@@ -12,8 +12,47 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from pydantic import BaseModel
 from .core import GLOSSARY, arabic_summary, dedupe, parse_rss, repo_signals, search_rank
+from .translate import is_arabic, translate_many
 
-app = FastAPI(title="AI & TECH RADAR", version="3.0.0")
+app = FastAPI(title="AI & TECH RADAR", version="4.0.0")
+
+TASK_AR = {
+    "text-generation": "توليد النصوص", "text-classification": "تصنيف النصوص",
+    "token-classification": "تصنيف الكلمات", "question-answering": "الإجابة عن الأسئلة",
+    "summarization": "التلخيص", "translation": "الترجمة",
+    "text-to-image": "تحويل النص إلى صورة", "image-to-text": "تحويل الصورة إلى نص",
+    "image-classification": "تصنيف الصور", "object-detection": "اكتشاف العناصر في الصور",
+    "automatic-speech-recognition": "تحويل الكلام إلى نص",
+    "text-to-speech": "تحويل النص إلى كلام", "audio-classification": "تصنيف الصوت",
+    "image-segmentation": "تجزئة الصور", "feature-extraction": "استخراج الميزات",
+    "sentence-similarity": "تشابه الجمل", "fill-mask": "إكمال النص",
+    "image-to-image": "تحويل صورة إلى صورة", "text-to-video": "تحويل النص إلى فيديو",
+    "visual-question-answering": "أسئلة بصرية", "depth-estimation": "تقدير العمق",
+    "reinforcement-learning": "التعلم المعزز", "robotics": "الروبوتات",
+    "tabular-classification": "تصنيف الجداول", "tabular-regression": "انحدار الجداول",
+    "time-series-forecasting": "التنبؤ بالسلاسل الزمنية",
+}
+
+async def add_ar(items, fields):
+    """Add <field>_ar Arabic translation beside each original field.
+    Originals are always kept; *_ar is None only if translation failed."""
+    texts = []
+    for it in items:
+        for f in fields:
+            v = it.get(f)
+            if v:
+                texts.append(" ".join(str(v).split()))
+    if not texts:
+        return items
+    translated = await asyncio.to_thread(translate_many, texts)
+    for it in items:
+        for f in fields:
+            v = it.get(f)
+            if v:
+                key = " ".join(str(v).split())
+                it[f + "_ar"] = translated.get(key)
+                it[f + "_translated"] = bool(it[f + "_ar"]) and not is_arabic(key)
+    return items
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 _cache: dict = {}
 _sync = {"last": None, "errors": [], "stale": None}
@@ -67,24 +106,34 @@ def sw():
     return FileResponse(ROOT / "sw.js", media_type="application/javascript")
 
 @app.get("/api/github")
-async def github(q: str = Query("artificial intelligence"), sort: str = "stars"):
-    data = await fetch(f"https://api.github.com/search/repositories?q={quote(q)}&sort={quote(sort)}&order=desc&per_page=30")
+async def github(q: str = Query("artificial intelligence"), sort: str = "stars",
+                 lang: str = "", days: int = Query(0, ge=0, le=3650)):
+    query = q
+    if days:
+        since = (datetime.now(timezone.utc) - timedelta(days=days)).date().isoformat()
+        query += f" created:>{since}"
+    if lang:
+        query += f" language:{lang}"
+    data = await fetch(f"https://api.github.com/search/repositories?q={quote(query)}&sort={quote(sort)}&order=desc&per_page=30")
     items = [{"name": r["full_name"], "description": r.get("description"), "url": r["html_url"],
               "created_at": r["created_at"], "arabic_summary": arabic_summary(r["full_name"], r.get("description") or ""), **repo_signals(r)} for r in data.get("items", [])]
-    return {"source": "GitHub REST API", "items": dedupe(items)}
+    items = await add_ar(dedupe(items), ["description"])
+    return {"source": "GitHub REST API", "items": items}
 
 @app.get("/api/news")
-async def news(q: str = Query("artificial intelligence")):
-    data = await fetch(f"https://hn.algolia.com/api/v1/search_by_date?query={quote(q)}&tags=story&hitsPerPage=30")
+async def news(q: str = Query("artificial intelligence"), n: int = Query(30, ge=1, le=50)):
+    data = await fetch(f"https://hn.algolia.com/api/v1/search_by_date?query={quote(q)}&tags=story&hitsPerPage={n}")
     items = [{"title": h["title"], "url": h.get("url"), "published_at": h["created_at"],
               "source": "Hacker News", "points": h.get("points", 0)} for h in data.get("hits", []) if h.get("url")]
-    return {"source": "Hacker News", "items": search_rank(dedupe(items), q)}
+    items = await add_ar(search_rank(dedupe(items), q), ["title"])
+    return {"source": "Hacker News", "items": items}
 
 @app.get("/api/models")
 async def models(q: str = Query("")):
     data = await fetch(f"https://huggingface.co/api/models?search={quote(q)}&sort=lastModified&direction=-1&limit=30")
     return {"source": "Hugging Face API", "items": [
         {"name": m["id"], "url": f"https://huggingface.co/{m['id']}", "task": m.get("pipeline_tag"),
+         "task_ar": TASK_AR.get(m.get("pipeline_tag") or "", "نموذج ذكاء اصطناعي"),
          "downloads": m.get("downloads", 0), "likes": m.get("likes", 0), "last_modified": m.get("lastModified")}
         for m in data]}
 
@@ -183,7 +232,8 @@ async def official(company: str = Query("")):
             errors.append({"source": name, "error": str(e.detail)})
     out = dedupe(out)
     out.sort(key=lambda x: x.get("published_at") or "", reverse=True)
-    return {"source": "Official RSS", "items": out[:40], "errors": errors,
+    out = await add_ar(out[:40], ["title"])
+    return {"source": "Official RSS", "items": out, "errors": errors,
             "stale": bool(_sync.get("stale"))}
 
 @app.get("/api/papers")
@@ -206,6 +256,7 @@ async def papers(q: str = Query("artificial intelligence")):
             "published_at": e.findtext("a:published", None, ns),
             "authors": [a.findtext("a:name", "", ns) for a in e.findall("a:author", ns)][:5],
             "source": "arXiv", "verified_official": True})
+    items = await add_ar(items, ["title", "summary"])
     return {"source": "arXiv API", "items": items}
 
 @app.get("/api/rising")
@@ -225,7 +276,8 @@ async def rising(days: int = Query(14, ge=1, le=90)):
                       "stars_per_day": round(r["stargazers_count"] / age, 1), "arabic_summary": arabic_summary(r["full_name"], r.get("description") or ""),
                       **repo_signals(r)})
     items.sort(key=lambda x: x["stars_per_day"], reverse=True)
-    return {"source": "GitHub REST API", "window_days": days, "items": dedupe(items)}
+    items = await add_ar(dedupe(items), ["description"])
+    return {"source": "GitHub REST API", "window_days": days, "items": items}
 
 @app.get("/robots.txt")
 def robots():
@@ -277,6 +329,7 @@ async def arabic_news(q: str = Query("الذكاء الاصطناعي")):
             it["title"], it["publisher"] = it["title"].rsplit(" - ", 1)
         it["verified_official"] = False  # aggregator: publisher is the source
         it["language"] = "ar"
+        it["title_ar"] = it["title"]
     return {"source": "Google News RSS (Arabic)", "topic": topic,
             "items": dedupe(items)}
 
@@ -289,13 +342,20 @@ async def trending():
               "points": h.get("points", 0), "comments": h.get("num_comments", 0)}
              for h in data.get("hits", [])]
     items.sort(key=lambda x: x["points"], reverse=True)
-    return {"source": "Hacker News front page", "items": dedupe(items)}
+    items = await add_ar(dedupe(items), ["title"])
+    return {"source": "Hacker News front page", "items": items}
 
 @app.get("/api/glossary")
 def glossary():
     """Arabic explanations of AI terms — platform explanations, not news."""
+    term_ar = {"AI Agents": "وكلاء الذكاء الاصطناعي", "LLM": "النموذج اللغوي الكبير",
+               "RAG": "الاسترجاع المعزّز بالتوليد", "Open Source": "مفتوح المصدر",
+               "Fine-tuning": "الضبط الدقيق", "Inference": "الاستدلال",
+               "Token": "التوكن", "Embedding": "التضمين",
+               "CVE": "معرّف الثغرة الأمنية", "API": "الواجهة البرمجية"}
     return {"source": "شرح AI & TECH RADAR", "items":
-            [{"term": k, "arabic": v} for k, v in GLOSSARY.items()]}
+            [{"term": k, "term_ar": term_ar.get(k, k), "arabic": v}
+             for k, v in GLOSSARY.items()]}
 
 @app.get("/api/digest")
 async def digest():

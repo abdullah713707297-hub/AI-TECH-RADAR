@@ -7,7 +7,7 @@ class Core(unittest.TestCase):
         items = [{"url": "https://GitHub.com/a/b/?utm=1"}, {"url": "https://github.com/a/b"}]
         self.assertEqual(len(dedupe(items)), 1)
     def test_classify(self):
-        self.assertIn("AI Agents", classify("autonomous agent framework"))
+        self.assertIn("وكلاء الذكاء الاصطناعي", classify("autonomous agent framework"))
         self.assertIn("أدوات Termux", classify("runs on termux"))
     def test_signals_separate(self):
         s = repo_signals({"stargazers_count": 10, "language": "Python", "license": {"spdx_id": "MIT"}})
@@ -44,3 +44,33 @@ class TestArabicV3(unittest.TestCase):
         self.assertIn("LLM", GLOSSARY)
     def test_classify_arabic(self):
         self.assertIn("عربي", classify("arabic llm model"))
+
+
+class TestTranslateV4(unittest.TestCase):
+    def test_is_arabic(self):
+        from app.translate import is_arabic
+        self.assertTrue(is_arabic("أخبار الذكاء الاصطناعي اليوم"))
+        self.assertFalse(is_arabic("OpenAI releases a new model"))
+        self.assertTrue(is_arabic(""))
+    def test_parse_google(self):
+        from app.translate import parse_google
+        data = [[["أطلقت الشركة نموذجاً جديداً", "The company released a new model", None, None, 3]], None, "en"]
+        self.assertEqual(parse_google(data), "أطلقت الشركة نموذجاً جديداً")
+        self.assertEqual(parse_google(None), "")
+    def test_parse_mymemory(self):
+        from app.translate import parse_mymemory
+        self.assertEqual(parse_mymemory({"responseData": {"translatedText": "مرحباً بالعالم"}}), "مرحباً بالعالم")
+        self.assertEqual(parse_mymemory({"responseData": {"translatedText": "QUERY LENGTH LIMIT EXCEEDED"}}), "")
+    def test_translate_many_arabic_passthrough_and_fallback(self):
+        import app.translate as tr
+        orig = (tr._via_google, tr._via_argos, tr.translate_one)
+        try:
+            tr._via_google = lambda t: "\n@@@\n".join("ترجمة عربية" for _ in t.split("\n@@@\n"))
+            tr._via_argos = lambda t: (_ for _ in ()).throw(RuntimeError())
+            tr.translate_one = lambda t: (None, None)
+            out = tr.translate_many(["أخبار عربية", "new model released", "another title here"])
+            self.assertEqual(out["أخبار عربية"], "أخبار عربية")
+            self.assertEqual(out["new model released"], "ترجمة عربية")
+            self.assertEqual(out["another title here"], "ترجمة عربية")
+        finally:
+            tr._via_google, tr._via_argos, tr.translate_one = orig
