@@ -9,9 +9,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack and commit package contents
         run: |
-          if [ ! -f AI-TECH-RADAR-v3.zip ]; then exit 0; fi
+          if [ ! -f AI-TECH-RADAR-v5.zip ]; then exit 0; fi
           mkdir -p /tmp/pkg
-          unzip -o AI-TECH-RADAR-v3.zip -d /tmp/pkg
+          unzip -o AI-TECH-RADAR-v5.zip -d /tmp/pkg
           SRC=/tmp/pkg
           if [ ! -f "$SRC/index.html" ]; then
             for d in /tmp/pkg/*/; do
@@ -20,11 +20,11 @@ jobs:
           fi
           rm -rf "$SRC/.github/workflows"
           test -f "$SRC/index.html"
-          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name AI-TECH-RADAR-v3.zip -exec rm -rf {} +
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name AI-TECH-RADAR-v5.zip -exec rm -rf {} +
           cp -a "$SRC/." .
-          rm -f AI-TECH-RADAR-v3.zip
+          rm -f AI-TECH-RADAR-v5.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Publish AI & TECH RADAR v3.0" || exit 0
+          git commit -m "Publish AI & TECH RADAR v5" || exit 0
           git push
