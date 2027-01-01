@@ -7,13 +7,13 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import quote
 import asyncio, json, urllib.request
-from fastapi import FastAPI, Header, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from pydantic import BaseModel
-from .core import dedupe, parse_rss, repo_signals, search_rank
+from .core import GLOSSARY, arabic_summary, dedupe, parse_rss, repo_signals, search_rank
 
-app = FastAPI(title="AI & TECH RADAR", version="2.0.0")
+app = FastAPI(title="AI & TECH RADAR", version="3.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 _cache: dict = {}
 _sync = {"last": None, "errors": [], "stale": None}
@@ -70,7 +70,7 @@ def sw():
 async def github(q: str = Query("artificial intelligence"), sort: str = "stars"):
     data = await fetch(f"https://api.github.com/search/repositories?q={quote(q)}&sort={quote(sort)}&order=desc&per_page=30")
     items = [{"name": r["full_name"], "description": r.get("description"), "url": r["html_url"],
-              "created_at": r["created_at"], **repo_signals(r)} for r in data.get("items", [])]
+              "created_at": r["created_at"], "arabic_summary": arabic_summary(r["full_name"], r.get("description") or ""), **repo_signals(r)} for r in data.get("items", [])]
     return {"source": "GitHub REST API", "items": dedupe(items)}
 
 @app.get("/api/news")
@@ -222,7 +222,7 @@ async def rising(days: int = Query(14, ge=1, le=90)):
         age = max((datetime.now(timezone.utc) - created).days, 1)
         items.append({"name": r["full_name"], "description": r.get("description"),
                       "url": r["html_url"], "created_at": r["created_at"],
-                      "stars_per_day": round(r["stargazers_count"] / age, 1),
+                      "stars_per_day": round(r["stargazers_count"] / age, 1), "arabic_summary": arabic_summary(r["full_name"], r.get("description") or ""),
                       **repo_signals(r)})
     items.sort(key=lambda x: x["stars_per_day"], reverse=True)
     return {"source": "GitHub REST API", "window_days": days, "items": dedupe(items)}
@@ -239,3 +239,75 @@ def sitemap():
     return Response('<?xml version="1.0" encoding="UTF-8"?>'
                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                     + urls + "</urlset>", media_type="application/xml")
+
+
+# ---------- v3: Arabic-first, digest, trending, glossary, hardening ----------
+_hits: dict = {}
+
+@app.middleware("http")
+async def hardening(request: Request, call_next):
+    ip = request.client.host if request.client else "?"
+    now = time.time()
+    bucket = [t for t in _hits.get(ip, []) if now - t < 60]
+    if len(bucket) >= 180:
+        return JSONResponse({"error": "rate limit"}, status_code=429)
+    bucket.append(now); _hits[ip] = bucket
+    resp = await call_next(request)
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["X-Frame-Options"] = "SAMEORIGIN"
+    resp.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return resp
+
+ARABIC_TOPICS = {
+    "الذكاء الاصطناعي": "الذكاء الاصطناعي", "تقنية": "التكنولوجيا",
+    "أمن سيبراني": "الأمن السيبراني", "روبوتات": "الروبوتات",
+    "هواتف": "الهواتف الذكية", "برمجة": "البرمجة والمطورين",
+}
+
+@app.get("/api/arabic")
+async def arabic_news(q: str = Query("الذكاء الاصطناعي")):
+    """Arabic tech news via Google News RSS (Arabic edition).
+    Titles/sources/dates are the publisher's own; links go to the source."""
+    topic = ARABIC_TOPICS.get(q.strip(), q.strip() or "الذكاء الاصطناعي")
+    url = ("https://news.google.com/rss/search?q=" + quote(topic)
+           + "&hl=ar&gl=SA&ceid=SA:ar")
+    items = parse_rss(await fetch_text(url, ttl=1800), "أخبار عربية", 24)
+    for it in items:  # publisher name is the title suffix after " - "
+        if " - " in it["title"]:
+            it["title"], it["publisher"] = it["title"].rsplit(" - ", 1)
+        it["verified_official"] = False  # aggregator: publisher is the source
+        it["language"] = "ar"
+    return {"source": "Google News RSS (Arabic)", "topic": topic,
+            "items": dedupe(items)}
+
+@app.get("/api/trending")
+async def trending():
+    """Most-discussed tech stories right now (Hacker News front page)."""
+    data = await fetch("https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=15")
+    items = [{"title": h["title"], "url": h.get("url") or f"https://news.ycombinator.com/item?id={h['objectID']}",
+              "published_at": h["created_at"], "source": "Hacker News",
+              "points": h.get("points", 0), "comments": h.get("num_comments", 0)}
+             for h in data.get("hits", [])]
+    items.sort(key=lambda x: x["points"], reverse=True)
+    return {"source": "Hacker News front page", "items": dedupe(items)}
+
+@app.get("/api/glossary")
+def glossary():
+    """Arabic explanations of AI terms — platform explanations, not news."""
+    return {"source": "شرح AI & TECH RADAR", "items":
+            [{"term": k, "arabic": v} for k, v in GLOSSARY.items()]}
+
+@app.get("/api/digest")
+async def digest():
+    """ملخص اليوم: one call aggregating every source, errors explicit."""
+    sections, errors = {}, {}
+    for name, coro in [("arabic", arabic_news("الذكاء الاصطناعي")), ("official", official("")),
+                       ("rising", rising(14)), ("papers", papers("artificial intelligence")),
+                       ("trending", trending())]:
+        try:
+            sections[name] = (await coro)["items"][:5]
+        except HTTPException as e:
+            sections[name] = []; errors[name] = str(e.detail)
+    return {"generated_at": datetime.now(timezone.utc).isoformat(),
+            "note": "ملخص من عناوين المصادر الأصلية، ولا يغني عن فتح المصدر.",
+            "sections": sections, "errors": errors}

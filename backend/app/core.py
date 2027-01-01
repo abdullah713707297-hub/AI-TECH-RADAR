@@ -13,7 +13,34 @@ CATEGORIES = {
     "أدوات Android": ["android"],
     "الأمن السيبراني الدفاعي": ["security", "vulnerability", "scanner"],
     "أدوات البرمجة": ["coding", "code assistant", "developer"],
+    "نماذج لغوية": ["llm", "large language model", "gpt", "transformer"],
+    "تعلم آلي": ["machine learning", "deep learning", "neural"],
+    "روبوتات": ["robot", "robotics"],
+    "أتمتة": ["automation", "workflow"],
+    "بحث واسترجاع": ["rag", "retrieval", "search engine"],
+    "عربي": ["arabic", "عربي", "العربية"],
 }
+
+GLOSSARY = {
+    "AI Agents": "وكلاء ذكاء اصطناعي: برامج تنفّذ مهام متعددة الخطوات وتستخدم أدوات بإشراف المستخدم.",
+    "LLM": "نموذج لغوي كبير: نموذج مدرّب على نصوص ضخمة لفهم اللغة وتوليدها.",
+    "RAG": "الاسترجاع المعزّز بالتوليد: ربط النموذج بمصادر خارجية قبل الإجابة لتقليل الاختلاق.",
+    "Open Source": "مفتوح المصدر: كود متاح للاطلاع والاستخدام وفق ترخيصه.",
+    "Fine-tuning": "الضبط الدقيق: تدريب إضافي للنموذج على بيانات متخصصة.",
+    "Inference": "الاستدلال: تشغيل النموذج المدرّب لإنتاج إجابة أو نتيجة.",
+    "Token": "توكن: وحدة نصية صغيرة يعالجها النموذج اللغوي.",
+    "Embedding": "التضمين: تحويل النص إلى أرقام تمثّل معناه للبحث والمقارنة.",
+    "CVE": "معرّف موحّد لثغرة أمنية منشورة رسمياً.",
+    "API": "واجهة برمجية تتيح للبرامج التواصل وتبادل البيانات.",
+}
+
+def arabic_summary(name: str, description: str = "") -> str:
+    """Arabic explanation derived only from the source description's categories.
+    Never invents facts about the project itself."""
+    cats = classify(f"{name} {description or ''}")
+    base = "مشروع مفتوح المصدر" if cats == ["المشاريع مفتوحة المصدر"] else "مشروع في مجال: " + "، ".join(cats)
+    return base + ". التفاصيل والمتطلبات في صفحة المشروع الرسمية على GitHub."
+
 
 def normalize_url(url: str) -> str:
     p = urlparse(url.strip())

@@ -36,3 +36,11 @@ class TestRss(unittest.TestCase):
         import sys; sys.path.insert(0, "backend")
         from app.core import parse_rss
         self.assertEqual(parse_rss("not xml", "X"), [])
+
+class TestArabicV3(unittest.TestCase):
+    def test_arabic_summary_no_invention(self):
+        from app.core import arabic_summary, GLOSSARY
+        self.assertIn("GitHub", arabic_summary("x/agent", "autonomous agent"))
+        self.assertIn("LLM", GLOSSARY)
+    def test_classify_arabic(self):
+        self.assertIn("عربي", classify("arabic llm model"))

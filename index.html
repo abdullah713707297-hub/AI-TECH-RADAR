@@ -37,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid 
 .badge{display:inline-block;background:#123a5e;border-radius:999px;padding:2px 10px;font-size:12px;color:var(--acc)}
 </style></head><body>
 <header><div class="logo">AI <b>&amp;</b> TECH RADAR</div><div class="tag">YOUR WINDOW TO THE FUTURE</div>
-<nav><a href="#news">📰 الأخبار</a><a href="#companies">🏢 الشركات</a><a href="#github">🐙 GitHub RADAR</a><a href="#tools">🛠️ الأدوات</a><a href="#models">🧠 النماذج</a><a href="#tech">💻 التكنولوجيا</a><a href="#security">🛡️ الأمن السيبراني</a><a href="#lab">🔬 المختبر</a><a href="#favs">⭐ المفضلة</a><a href="#official">✅ المصادر الرسمية</a><a href="#rising">🚀 الصاعدة</a><a href="#papers">🔬 الأبحاث</a><a href="#admin">⚙️ الإدارة</a></nav></header>
+<nav><a href="#news">📰 الأخبار</a><a href="#companies">🏢 الشركات</a><a href="#github">🐙 GitHub RADAR</a><a href="#tools">🛠️ الأدوات</a><a href="#models">🧠 النماذج</a><a href="#tech">💻 التكنولوجيا</a><a href="#security">🛡️ الأمن السيبراني</a><a href="#lab">🔬 المختبر</a><a href="#favs">⭐ المفضلة</a><a href="#official">✅ المصادر الرسمية</a><a href="#rising">🚀 الصاعدة</a><a href="#papers">🔬 الأبحاث</a><a href="#arabic">🇸🇦 أخبار عربية</a><a href="#digest">📋 ملخص اليوم</a><a href="#trending">🔥 الأكثر رواجاً</a><a href="#glossary">📖 القاموس</a><a href="#admin">⚙️ الإدارة</a></nav></header>
 <div class="ticker" id="ticker">⚡ جارٍ جلب آخر العناوين من المصدر…</div>
 <main>
 <section class="hero"><h1>نافذتك العربية إلى مستقبل الذكاء الاصطناعي</h1>
@@ -46,7 +46,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid 
 <div class="stat"><b id="stNews">—</b><span>خبر اليوم</span></div>
 <div class="stat"><b id="stRepos">—</b><span>مشروع GitHub</span></div>
 <div class="stat"><b id="stModels">—</b><span>نموذج حديث</span></div>
-<div class="stat"><b id="stFavs">0</b><span>في مفضلتك</span></div>
+<div class="stat"><b id="stArabic">—</b><span>خبر عربي</span></div><div class="stat"><b id="stFavs">0</b><span>في مفضلتك</span></div>
 </div>
 <div class="search"><input id="q" placeholder="ابحث في الأخبار والمشاريع والأدوات والنماذج… مثال: AI agents" autocomplete="off"><div id="suggest"></div><button onclick="run()">بحث شامل</button></div>
 <div class="chips" id="chips"></div>
@@ -97,6 +97,19 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid 
 
 <h2 id="papers">🔬 أحدث أبحاث arXiv</h2><p class="sub">أوراق بحثية حديثة من arXiv مع المؤلفين والملخص الأصلي ورابط الورقة.</p>
 <div class="grid" id="paperGrid"><div class="status">جارٍ الجلب من arXiv…</div></div>
+
+<h2 id="arabic">🇸🇦 أخبار تقنية عربية</h2><p class="sub">من مصادر عربية عبر أخبار Google بالعربية — العنوان والناشر والتاريخ من المصدر، والرابط يفتح الخبر الأصلي.</p>
+<div class="chips" id="arabicChips"></div>
+<div class="grid" id="arabicGrid"><div class="status">جارٍ الجلب…</div></div>
+
+<h2 id="digest">📋 ملخص اليوم بالعربي</h2><p class="sub">أهم ما في كل المصادر في مكان واحد: عربي ورسمي وصاعد وأبحاث ورواج. ملخص من العناوين، لا يغني عن المصدر.</p>
+<div id="digestBox"><div class="status">جارٍ تجهيز الملخص…</div></div>
+
+<h2 id="trending">🔥 الأكثر رواجاً الآن</h2><p class="sub">أكثر قصص التقنية نقاشاً في العالم الآن من Hacker News، بالنقاط والتعليقات.</p>
+<div class="grid" id="trendingGrid"><div class="status">جارٍ الجلب…</div></div>
+
+<h2 id="glossary">📖 قاموس الذكاء الاصطناعي بالعربي</h2><p class="sub">شرح مبسط من المنصة لأهم المصطلحات.</p>
+<div class="grid" id="glossaryGrid"><div class="status">جارٍ الجلب…</div></div>
 
 <h2 id="favs">⭐ المفضلة والمتابَعة</h2><p class="sub">محفوظة على جهازك. صدّرها أو امسحها متى شئت.</p>
 <div class="row" style="margin-bottom:12px"><button class="ghost" onclick="exportFavs()">⬇ تصدير JSON</button><button class="ghost" onclick="clearFavs()">🗑 مسح المفضلة</button></div>
@@ -157,15 +170,27 @@ $('summary').innerHTML=`<div class="card"><h3>📋 ملخص اليوم — ${new
 function enableNotify(){if(!('Notification' in window)){alert('المتصفح لا يدعم الإشعارات');return}
 Notification.requestPermission().then(p=>{alert(p==='granted'?'فُعّلت الإشعارات 🔔':'لم تُفعّل');if(p==='granted')new Notification('AI & TECH RADAR',{body:'ستصلك تنبيهات الأخبار العاجلة عند فتح المنصة.'})})}
 let en=false;function toggleLang(){en=!en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';alert(en?'Interface direction switched. Content stays from sources.':'رجعنا للعربية RTL')}
-function run(){curQ=$('q').value.trim()||'artificial intelligence';news(curQ);github(curQ);models(curQ);
+const AR2EN={'وكلاء':'AI agents','وكيل':'AI agents','صور':'image generation','فيديو':'video generation','صوت':'text to speech','روبوت':'robotics','أمن':'cybersecurity','برمجة':'coding assistant','نماذج':'LLM','عربي':'arabic AI','أندرويد':'Android AI','أتمتة':'automation AI'};
+function run(){let v=$('q').value.trim();curQ=AR2EN[v]||v||'artificial intelligence';news(curQ);github(curQ);models(curQ);
 const t=new Date().toLocaleString('ar');$('sync').textContent=t;$('syncInfo').textContent='آخر مزامنة: '+t}
 
 async function official(){try{const d=await j('/api/official');
 $('officialGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">✅ ${esc(h.source)} · ${h.published_at?new Date(h.published_at).toLocaleDateString('ar'):''}</div><h3>${esc(h.title)}</h3><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">المصدر الرسمي ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">⭐ حفظ</button><button class="ghost" onclick="share(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">مشاركة</button></div></article>`).join('')||'<div class="status">لا أخبار رسمية الآن.</div>'}catch(e){fail('officialGrid',e)}}
 async function rising(){try{const d=await j('/api/rising?days=14');
-$('risingGrid').innerHTML=d.items.map(r=>`<article class="card"><div class="meta">🚀 ${r.stars_per_day} نجمة/يوم · ⭐ ${r.stars.toLocaleString()} · ${esc(r.language||'—')}</div><h3>${esc(r.name)}</h3><p>${esc(r.description||'بدون وصف من المصدر.')}</p><p>${(r.categories||[]).map(c=>'<span class="badge">'+esc(c)+'</span>').join(' ')}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(r.url)}">فتح في GitHub ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(r.name)},${JSON.stringify(r.url)})">⭐ متابعة</button></div></article>`).join('')||'<div class="status">لا مشاريع صاعدة الآن.</div>'}catch(e){fail('risingGrid',e)}}
+$('risingGrid').innerHTML=d.items.map(r=>`<article class="card"><div class="meta">🚀 ${r.stars_per_day} نجمة/يوم · ⭐ ${r.stars.toLocaleString()} · ${esc(r.language||'—')}</div><h3>${esc(r.name)}</h3><p>${esc(r.description||'بدون وصف من المصدر.')}</p><p>🇸🇦 ${esc(r.arabic_summary||'')}</p><p>${(r.categories||[]).map(c=>'<span class="badge">'+esc(c)+'</span>').join(' ')}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(r.url)}">فتح في GitHub ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(r.name)},${JSON.stringify(r.url)})">⭐ متابعة</button></div></article>`).join('')||'<div class="status">لا مشاريع صاعدة الآن.</div>'}catch(e){fail('risingGrid',e)}}
 async function papers(){try{const d=await j('/api/papers?q='+encodeURIComponent(curQ));
 $('paperGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">🔬 arXiv · ${h.published_at?new Date(h.published_at).toLocaleDateString('ar'):''}</div><h3>${esc(h.title)}</h3><p>${esc(h.summary)}…</p><p>${esc((h.authors||[]).join('، '))}</p><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">الورقة الأصلية ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">⭐ حفظ</button></div></article>`).join('')||'<div class="status">لا أبحاث الآن.</div>'}catch(e){fail('paperGrid',e)}}
-renderToolCats();renderFavs();official();rising();papers();run();company('OpenAI');tools();tech();security();
+const arTopics=['الذكاء الاصطناعي','تقنية','أمن سيبراني','روبوتات','هواتف','برمجة'];
+$('arabicChips').innerHTML=arTopics.map((c,i)=>`<span class="chip${i?'':' on'}" onclick="document.querySelectorAll('#arabicChips .chip').forEach(x=>x.classList.remove('on'));this.classList.add('on');arabicNews('${c}')">${c}</span>`).join('');
+async function arabicNews(t){try{const d=await j('/api/arabic?q='+encodeURIComponent(t||'الذكاء الاصطناعي'));
+$('stArabic').textContent=d.items.length;
+$('arabicGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">🇸🇦 ${esc(h.publisher||'مصدر عربي')} · ${h.published_at?new Date(h.published_at).toLocaleString('ar'):''}</div><h3>${esc(h.title)}</h3><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">الخبر الأصلي ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">⭐ حفظ</button><button class="ghost" onclick="share(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">مشاركة</button></div></article>`).join('')||'<div class="status">لا أخبار عربية الآن.</div>'}catch(e){fail('arabicGrid',e)}}
+async function digest(){try{const d=await j('/api/digest');const names={arabic:'🇸🇦 عربي',official:'✅ رسمي',rising:'🚀 مشاريع صاعدة',papers:'🔬 أبحاث',trending:'🔥 رواج'};
+$('digestBox').innerHTML='<div class="card"><h3>ملخص '+new Date(d.generated_at).toLocaleString('ar')+'</h3>'+Object.keys(names).map(k=>'<p><b>'+names[k]+':</b> '+((d.sections[k]||[]).map(x=>esc(x.title||x.name)).join(' • ')||'تعذّر الجلب من المصدر')+'</p>').join('')+'<p>'+esc(d.note)+'</p></div>'}catch(e){fail('digestBox',e)}}
+async function trending(){try{const d=await j('/api/trending');
+$('trendingGrid').innerHTML=d.items.map(h=>`<article class="card"><div class="meta">🔥 نقاط ${h.points} · تعليقات ${h.comments} · Hacker News</div><h3>${esc(h.title)}</h3><div class="row"><a target="_blank" rel="noopener" href="${esc(h.url)}">المصدر ↗</a><button class="ghost" onclick="saveFav(${JSON.stringify(h.title)},${JSON.stringify(h.url)})">⭐ حفظ</button></div></article>`).join('')}catch(e){fail('trendingGrid',e)}}
+async function glossary(){try{const d=await j('/api/glossary');
+$('glossaryGrid').innerHTML=d.items.map(x=>`<article class="card"><h3>${esc(x.term)}</h3><p>${esc(x.arabic)}</p></article>`).join('')}catch(e){fail('glossaryGrid',e)}}
+renderToolCats();renderFavs();official();rising();papers();arabicNews();digest();trending();glossary();run();company('OpenAI');tools();tech();security();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
